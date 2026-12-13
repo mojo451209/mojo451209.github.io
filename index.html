@@ -98,5 +98,20 @@ footer .links{font-size:14px}
   <p>© 2026 John Moore (Sublime Games)</p>
 </div></footer>
 
+<script>
+/* Channel tracking: playdailyblocks.com/?ct=meta (for example) makes the
+   App Store button carry that campaign token instead of ct=site, so each
+   ad channel's installs show separately in App Store Connect. */
+(function () {
+  try {
+    var ct = new URLSearchParams(window.location.search).get('ct');
+    if (!ct || !/^[A-Za-z0-9_]{1,40}$/.test(ct)) return;
+    var links = document.querySelectorAll('a[href*="apps.apple.com"][href*="ct="]');
+    for (var i = 0; i < links.length; i++) {
+      links[i].href = links[i].href.replace(/([?&]ct=)[^&]*/, '$1' + ct);
+    }
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
