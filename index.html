@@ -3,50 +3,100 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sublime Games — Daily Blocks</title>
-<meta name="description" content="Sublime Games makes Daily Blocks, a daily block puzzle for iPhone: same board, same pieces, same shot for everyone.">
-<meta name="theme-color" content="#0c0d0b">
-<link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="stylesheet" href="assets/site.css">
+<title>Sublime Games · Daily Blocks</title>
+<meta name="description" content="Daily Blocks: Block Puzzle. No ads. Only blocks. A new block puzzle every day, the same board for everyone. Free on iPhone.">
+<meta name="apple-itunes-app" content="app-id=6844117190">
+<meta property="og:title" content="Daily Blocks: Block Puzzle">
+<meta property="og:image" content="assets/daily-blocks-icon.png">
+<meta property="og:description" content="No ads. Only blocks. A message from the developer, and a free download for iPhone.">
+<link rel="icon" type="image/png" href="assets/daily-blocks-icon.png">
+<style>
+@font-face{font-family:Lilita;src:url(assets/fonts/lilita.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:700;src:url(assets/fonts/nunito-700.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:800;src:url(assets/fonts/nunito-800.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:900;src:url(assets/fonts/nunito-900.woff2) format('woff2')}
+:root{color-scheme:dark;--ink:#FFFFFF;--soft:#D3D7F5;--warm:#FFB86B;--gold:#FFC93D;--navy:#141A4D}
+*{box-sizing:border-box;min-width:0}
+html{background:#2A2C7A}
+body{margin:0;min-height:100vh;background:linear-gradient(175deg,#0B1238 0%,#16205A 40%,#2A2C7A 100%);color:var(--ink);font:700 18px/1.65 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.lilita{font-family:Lilita,'Arial Rounded MT Bold',sans-serif;font-weight:400;line-height:1.05;margin:0}
+a{color:inherit}
+.col{max-width:680px;margin:0 auto;padding:0 22px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-<header class="site"><div class="wrap">
-<a class="brand" href=""><img src="assets/lime.png" alt="">Sublime Games</a>
-<nav><a href="" aria-current="page">Daily Blocks</a><a href="daily-blocks/support/">Support</a></nav>
+
+<style>
+.top{padding:44px 0 6px;text-align:center}
+.top h1{font-size:clamp(40px,8vw,60px);color:var(--warm);text-shadow:0 .06em 0 var(--navy)}
+.top h1 b{font-weight:400;color:#fff}
+.blocks{display:flex;justify-content:center;gap:7px;margin:18px 0 0}
+.blocks i{width:16px;height:16px;border-radius:4px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+</style>
+<header class="top"><div class="col">
+  <h1>Sublime <b>Games</b></h1>
+  <div class="blocks" aria-hidden="true"><i style="background:#FF5B4F"></i><i style="background:#FF9A2E"></i><i style="background:#FFD23F"></i><i style="background:#6FD957"></i><i style="background:#2FD3D0"></i><i style="background:#3D8BFF"></i></div>
 </div></header>
-<main><div class="wrap">
-<section class="hero">
-<img src="assets/lime.png" alt="A lime wheel, the Sublime Games logo">
-<h1>Sublime Games</h1>
-<p>Fresh games, squeezed daily.</p>
-</section>
-<section class="game">
-<img src="assets/daily-blocks-icon.png" alt="Daily Blocks app icon">
-<div>
-<h2>Daily Blocks</h2>
-<div class="tag">How high can you climb?</div>
-<p>One block puzzle a day. Same board, same pieces, same shot for everyone. No ads, ever.</p>
-<span class="pill">Coming soon to the App Store for iPhone</span>
-<div class="links"><a href="daily-blocks/support/">Support</a><a href="daily-blocks/privacy/">Privacy Policy</a><a href="daily-blocks/terms/">Terms of Use</a></div>
-</div>
-</section>
-<section class="game">
-<img src="assets/anns-shelf-icon.png" alt="Ann's Shelf app icon">
-<div>
-<h2>Ann's Shelf</h2>
-<div class="tag">Mahjong, Solitaire &amp; Slots</div>
-<p>Big tiles, big cards and big buttons, made for my grandma Ann. No ads, no in-app purchases, no sign-up.</p>
-<span class="pill">Coming soon to the App Store for iPhone and iPad</span>
-<div class="links"><a href="anns-shelf/support/">Support</a><a href="anns-shelf/privacy/">Privacy Policy</a></div>
-</div>
-</section>
+
+<style>
+.letter{padding:30px 0 10px}
+.paper{background:rgba(255,255,255,.07);border-radius:26px;padding:34px 32px 30px;box-shadow:0 18px 44px rgba(2,4,24,.35)}
+.paper h2{font-size:clamp(26px,5vw,32px);margin-bottom:14px}
+.paper p{margin:0 0 16px;color:var(--soft)}
+.paper p.hi{color:#fff}
+.paper a{color:#fff;text-decoration-color:rgba(255,255,255,.45);text-underline-offset:3px;overflow-wrap:anywhere}
+.paper .sign{font-family:Lilita,sans-serif;font-size:30px;color:var(--warm);margin:6px 0 0;line-height:1}
+.paper .sign span{display:block;font-family:Nunito,sans-serif;font-weight:800;font-size:15px;color:var(--soft);margin-top:6px}
+@media (max-width:520px){.paper{padding:26px 22px 24px}body{font-size:17px}}
+</style>
+<main class="letter"><div class="col">
+  <article class="paper">
+    <h2>A message from John</h2>
+    <p class="hi">Hi, I'm John, and I'm the whole team at Sublime Games!</p>
+    <p>I've loved games since I was a kid. The critical thinking, strategy and tactical elements are always what drew me in. I'm incredibly excited to be trying out the other side of it, creating an experience for all of you!</p>
+    <p>I'm new to game development, but safe to say I have over 30 years of dedicated research. 😂</p>
+    <p>My goal is to make games that I enjoy and that the people around me can enjoy. I focus first and foremost on feel, haptics and experience. I also have a strong stance against any ad placement infesting the player experience, and against the predatory monetization practices that have become all too commonplace. No ads, no banner notifications, nothing to intrude on your daily life. But when you want to take a beat and solve some puzzles, these games will be there for you.</p>
+    <p>I hope you enjoy playing my games half as much as I enjoyed creating them. If you could take a moment to <a href="https://apps.apple.com/app/id6844117190?action=write-review">leave a review on the App Store</a>, it would mean a lot to me. Past that, if you have any feedback, I'd love to hear it personally. My email for this project is <a href="mailto:sublimegames.support@gmail.com">sublimegames.support@gmail.com</a>.</p>
+    <p class="sign">John Moore<span>Sublime Games</span></p>
+  </article>
 </div></main>
-<footer class="site"><div class="wrap">
-<span>&copy; 2026 John Moore (Sublime Games)</span>
-<a href="daily-blocks/privacy/">Privacy Policy</a>
-<a href="daily-blocks/terms/">Terms of Use</a>
-<a href="daily-blocks/support/">Support</a>
-<a href="mailto:sublimegames.support@gmail.com">sublimegames.support@gmail.com</a>
+
+<style>
+.dl{padding:26px 0 30px;text-align:center}
+.lock{display:inline-flex;align-items:center;gap:14px;text-align:left}
+.lock img{width:72px;height:72px;border-radius:16px;box-shadow:0 8px 22px rgba(2,4,24,.5);flex:none}
+.name{font-size:clamp(24px,5vw,30px);text-shadow:0 .06em 0 var(--navy)}
+.name .d{color:var(--warm)}
+.tag{font-size:clamp(36px,8vw,54px);margin:22px 0 22px;text-shadow:0 .06em 0 var(--navy)}
+.get{display:inline-flex;align-items:center;gap:12px;background:var(--gold);color:var(--navy);text-decoration:none;font-weight:900;font-size:19px;padding:16px 28px;border-radius:999px;min-height:56px;box-shadow:0 6px 0 #C98F12;white-space:nowrap}
+.get:hover{filter:brightness(1.05)}
+.get:active{transform:translateY(3px);box-shadow:0 3px 0 #C98F12}
+.get svg{width:22px;height:22px;flex:none}
+.fine{color:var(--soft);font-size:15px;margin:16px 0 0}
+@media (max-width:420px){.get{font-size:16px;padding:14px 20px;gap:10px}.get svg{width:20px;height:20px}}
+</style>
+<section class="dl" id="download"><div class="col">
+  <div class="lock">
+    <img src="assets/daily-blocks-icon.png" alt="Daily Blocks app icon">
+    <h2 class="name"><span style="white-space:nowrap"><span class="d">Daily</span> <span style="color:#FF5B4F">B</span><span style="color:#FF9A2E">l</span><span style="color:#FFD23F">o</span><span style="color:#6FD957">c</span><span style="color:#2FD3D0">k</span><span style="color:#3D8BFF">s</span>:</span> <span style="white-space:nowrap">Block Puzzle</span></h2>
+  </div>
+  <p class="tag lilita">No ads. Only blocks.</p>
+  <a class="get" href="https://apps.apple.com/app/apple-store/id6844117190?pt=129944815&amp;ct=site&amp;mt=8"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 0 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1zM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2z"/></svg>Get it free on the App Store</a>
+  <p class="fine">Free on iPhone.</p>
+</div></section>
+
+<style>
+footer{padding:20px 0 44px;color:var(--soft);font-size:15px;text-align:center}
+footer a{color:#fff}
+footer p{margin:6px 0}
+footer .links{font-size:14px}
+</style>
+<footer><div class="col">
+  <p class="links">Daily Blocks: <a href="daily-blocks/support/">Support</a> · <a href="daily-blocks/privacy/">Privacy</a> · <a href="daily-blocks/terms/">Terms</a></p>
+  <p class="links">Also from Sublime Games, Ann's Shelf: <a href="anns-shelf/">About</a> · <a href="anns-shelf/support/">Support</a> · <a href="anns-shelf/privacy/">Privacy</a></p>
+  <p>© 2026 John Moore (Sublime Games)</p>
 </div></footer>
+
 </body>
 </html>
