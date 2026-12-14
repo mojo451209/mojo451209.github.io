@@ -46,14 +46,16 @@ a{color:inherit}
 .name{font-size:clamp(24px,5vw,30px);text-shadow:0 .06em 0 var(--navy)}
 .name .d{color:var(--warm)}
 .tag{font-size:clamp(36px,8vw,54px);margin:22px 0 22px;text-shadow:0 .06em 0 var(--navy)}
-.get{display:inline-flex;align-items:center;gap:12px;background:var(--gold);color:var(--navy);text-decoration:none;font-weight:900;font-size:19px;padding:16px 28px;border-radius:999px;min-height:56px;box-shadow:0 6px 0 #C98F12;white-space:nowrap}
+.get{display:inline-flex;align-items:center;gap:12px;background:linear-gradient(#72E894,#34C262);color:#fff;text-shadow:0 2px 0 rgba(10,70,35,.55);text-decoration:none;font-weight:900;font-size:19px;padding:16px 28px;border-radius:999px;min-height:56px;box-shadow:0 6px 0 #1F8A47;white-space:nowrap}
 .get:hover{filter:brightness(1.05)}
-.get:active{transform:translateY(3px);box-shadow:0 3px 0 #C98F12}
+.get:active{transform:translateY(3px);box-shadow:0 3px 0 #1F8A47}
+.get svg{filter:drop-shadow(0 2px 0 rgba(10,70,35,.55))}
 .get svg{width:22px;height:22px;flex:none}
 .fine{color:var(--soft);font-size:15px;margin:16px 0 0}
 @media (max-width:420px){.get{font-size:16px;padding:14px 20px;gap:10px}.get svg{width:20px;height:20px}}
-.play{display:inline-flex;align-items:center;gap:10px;margin-top:16px;color:#fff;text-decoration:none;font-weight:900;font-size:18px;padding:14px 26px;border-radius:999px;min-height:52px;border:2px solid rgba(255,255,255,.55)}
-.play:hover{background:rgba(255,255,255,.08)}
+.play{display:inline-flex;align-items:center;gap:10px;margin-top:18px;color:#fff;text-decoration:none;font-weight:900;font-size:18px;padding:14px 26px;border-radius:999px;min-height:52px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.55);box-shadow:0 5px 0 rgba(4,6,30,.55)}
+.play:hover{background:rgba(255,255,255,.18)}
+.play:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(4,6,30,.55)}
 .play svg{width:20px;height:20px;flex:none}
 </style>
 <section class="dl" id="download"><div class="col">
