@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["9N97KTL368.com.sublimegames.dailyblocks"],
+        "components": [
+          { "/": "/f/*", "comment": "Friend links: playdailyblocks.com/f/CODE opens Daily Blocks and adds the friend" }
+        ]
+      }
+    ]
+  }
+}

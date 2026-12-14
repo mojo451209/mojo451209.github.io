@@ -8,6 +8,13 @@
 <meta name="theme-color" content="#0c0d0b">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="stylesheet" href="assets/site.css">
+<script>
+// Friend links without the game: playdailyblocks.com/f/CODE comes here; send it to the invite page.
+(function () {
+  var m = /^\/f\/([2-9A-HJ-NP-Za-hj-np-z]{6})\/?$/.exec(location.pathname);
+  if (m) location.replace("/f/?c=" + m[1].toUpperCase());
+})();
+</script>
 </head>
 <body>
 <header class="site"><div class="wrap">

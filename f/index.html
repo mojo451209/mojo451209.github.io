@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>You're invited to Daily Blocks</title>
+<meta name="description" content="A friend wants to compare scores on Daily Blocks, the daily block puzzle that's the same for everyone.">
+<meta name="theme-color" content="#0c0d0b">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  .invite { text-align: center; padding: 48px 0 32px; }
+  .invite h1 { font-size: 2.2rem; margin: 0 0 12px; }
+  .invite p { font-size: 1.1rem; max-width: 30rem; margin: 0 auto 20px; }
+  .invite .get { display: inline-block; font-size: 1.25rem; font-weight: 800; padding: 16px 34px; border-radius: 999px; background: #5be08a; color: #0c0d0b; text-decoration: none; border: 0; cursor: pointer; }
+  .invite .small { font-size: 0.95rem; opacity: 0.8; margin-top: 18px; }
+  .invite .open { display: inline-block; margin-top: 10px; font-weight: 700; }
+  .invite code { font-size: 1.3rem; letter-spacing: 3px; }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><img src="/assets/lime.png" alt="">Sublime Games</a>
+</div></header>
+<main><div class="wrap invite">
+<h1>You're invited</h1>
+<p>A friend wants to compare scores on Daily Blocks: one free block puzzle a day, the same for everyone. No ads. Only blocks.</p>
+<button class="get" id="get">GET DAILY BLOCKS</button>
+<p class="small">When the game opens for the first time, tap <b>Allow Paste</b> and your friend is added.</p>
+<p class="small">Already have it? <a class="open" id="open" href="#">Open Daily Blocks</a></p>
+<p class="small" id="codeline"></p>
+</div></main>
+<script>
+// Friend links (Daily Blocks, DESIGN.md, Friends): with the game installed, playdailyblocks.com/f/CODE
+// opens the game straight away (Universal Links) and this page never shows. Without it, GET DAILY
+// BLOCKS copies the invite (the game finds it on its first launch) and opens the App Store.
+(function () {
+  var m = /[?&]c=([2-9A-HJ-NP-Za-hj-np-z]{6})/.exec(location.search) || /\/f\/([2-9A-HJ-NP-Za-hj-np-z]{6})/.exec(location.pathname);
+  var code = m ? m[1].toUpperCase() : "";
+  var link = code ? "https://playdailyblocks.com/f/" + code : "";
+  var store = "https://apps.apple.com/app/apple-store/id6844117190?pt=129944815&ct=friend_invite&mt=8";
+  if (code) document.getElementById("codeline").innerHTML = "Friend code: <code>" + code + "</code>";
+  document.getElementById("open").href = code ? "dailyblocks://f/" + code : "dailyblocks://";
+  document.getElementById("get").addEventListener("click", function () {
+    var go = function () { location.href = store; };
+    if (link && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(link).then(go, go);
+    } else {
+      go();
+    }
+  });
+})();
+</script>
+</body>
+</html>
