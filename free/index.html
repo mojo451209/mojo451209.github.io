@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FREE Winter Pack · Daily Blocks</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Get the Daily Blocks Winter Pack free on iPhone. Four winter looks: Ice Cubes, Winter Aurora, Glacier Board and Snowburst.">
+<meta property="og:title" content="FREE Winter Pack for Daily Blocks">
+<meta property="og:description" content="Four winter looks, free on iPhone. No ads. Only blocks.">
+<meta property="og:image" content="https://playdailyblocks.com/assets/winter-pack.jpg">
+<link rel="icon" type="image/png" href="/assets/daily-blocks-icon.png">
+<!-- The page people land on from a SNOWDAY (or streamer) QR code or link. It says FREE before
+     Apple's redeem screens, which look like a checkout until their last step says Free, so nobody
+     backs out thinking they'll be charged. ?c= picks the code (streamer codes track separately). -->
+<style>
+@font-face{font-family:Lilita;src:url(/assets/fonts/lilita.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:700;src:url(/assets/fonts/nunito-700.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:800;src:url(/assets/fonts/nunito-800.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:900;src:url(/assets/fonts/nunito-900.woff2) format('woff2')}
+:root{color-scheme:dark;--soft:#D3D7F5;--gold:#FFC93D;--ice:#BFE9FF;--navy:#141A4D}
+*{box-sizing:border-box;min-width:0}
+html{background:#16205A}
+body{margin:0;min-height:100vh;background:linear-gradient(175deg,#0B1238 0%,#16205A 45%,#2A2C7A 100%);color:#fff;font:700 17px/1.55 Nunito,system-ui,sans-serif;text-align:center}
+.col{max-width:480px;margin:0 auto;padding:28px 20px calc(36px + env(safe-area-inset-bottom))}
+.free{display:inline-block;font:400 22px/1 Lilita,'Arial Rounded MT Bold',sans-serif;letter-spacing:.06em;color:var(--navy);background:var(--gold);padding:9px 16px 7px;border-radius:12px;box-shadow:0 4px 0 #C98F12}
+h1{font:400 clamp(42px,12vw,58px)/1 Lilita,'Arial Rounded MT Bold',sans-serif;margin:16px 0 8px;text-shadow:0 .06em 0 var(--navy)}
+h1 span{color:var(--ice)}
+.sub{color:var(--soft);margin:0 0 18px}
+.art{display:block;width:100%;max-width:250px;margin:0 auto 20px;border-radius:22px;box-shadow:0 16px 40px rgba(2,4,24,.5)}
+.btn{display:block;width:100%;padding:20px 18px;border-radius:18px;background:linear-gradient(180deg,#FFD866,#FFB830);color:var(--navy);font:400 28px/1 Lilita,'Arial Rounded MT Bold',sans-serif;letter-spacing:.02em;text-decoration:none;box-shadow:0 6px 0 #C98F12,0 14px 28px rgba(0,0,0,.35)}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #C98F12}
+.code{margin:14px 0 0;color:var(--soft);font-size:15px}
+.code b{color:#fff;letter-spacing:.08em}
+.steps{text-align:left;background:rgba(255,255,255,.07);border-radius:20px;padding:20px 20px 6px;margin:26px 0 0}
+.steps h2{font:400 22px/1.1 Lilita,sans-serif;margin:0 0 12px;text-align:center}
+.steps ol{margin:0;padding:0 0 0 22px}
+.steps li{margin:0 0 12px;color:var(--soft)}
+.steps li b{color:#fff}
+.desk{display:none;margin:16px 0 0;color:var(--ice);font-size:15px}
+.fine{margin:22px 0 0;color:#A9B0DC;font-size:13px;font-weight:700}
+.foot{margin:18px 0 0;font-size:14px;color:var(--soft)}
+.foot a{color:#fff}
+</style>
+</head>
+<body>
+<main class="col">
+  <div class="free">FREE</div>
+  <h1>Winter Pack <span>❄</span></h1>
+  <p class="sub">Four winter looks for Daily Blocks: Ice Cubes, Winter Aurora, Glacier Board and Snowburst.</p>
+  <img class="art" src="/assets/winter-pack.jpg" width="560" height="560" alt="A Daily Blocks board with the Ice Cubes blocks from the Winter Pack">
+
+  <a class="btn" id="get" href="https://apps.apple.com/redeem?ctx=offercodes&amp;id=6844117190&amp;code=SNOWDAY">Get it FREE</a>
+  <p class="code">Your code <b id="code">SNOWDAY</b> is filled in for you.</p>
+  <p class="desk" id="desk">On a computer? Open this page on your iPhone.</p>
+
+  <section class="steps">
+    <h2>What happens next</h2>
+    <ol>
+      <li>The App Store opens. If you don't have Daily Blocks yet, it downloads first.</li>
+      <li>Apple shows the Winter Seasonal Pack. <b>It looks like a purchase screen, but the last step says Free.</b></li>
+      <li>Tap <b>Redeem</b>. <b>You won't be charged.</b> Open Daily Blocks and the winter looks are yours.</li>
+    </ol>
+  </section>
+
+  <p class="fine">Free while codes last, until <span id="until">Jan 4, 2027</span>. One per Apple account. iPhone only.</p>
+  <p class="foot">Daily Blocks: Block Puzzle · No ads. Only blocks. · <a href="/">Sublime Games</a></p>
+</main>
+<script>
+(function () {
+  // Codes this page may hand to Apple, and when each one ends. Anything else falls back to SNOWDAY.
+  var CODES = {
+    SNOWDAY: 'Jan 4, 2027',
+    WADEWINTER: 'Jan 31, 2027',
+    CHELSEAWINTER: 'Jan 31, 2027',
+    PRESSSTARTWINTER: 'Jan 31, 2027',
+    AMELTHEAWINTER: 'Jan 31, 2027'
+  };
+  var c = 'SNOWDAY';
+  try {
+    var q = (new URLSearchParams(location.search).get('c') || '').toUpperCase();
+    if (Object.prototype.hasOwnProperty.call(CODES, q)) c = q;
+  } catch (e) {}
+  document.getElementById('get').href = 'https://apps.apple.com/redeem?ctx=offercodes&id=6844117190&code=' + c;
+  document.getElementById('code').textContent = c;
+  document.getElementById('until').textContent = CODES[c];
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (!ios) document.getElementById('desk').style.display = 'block';
+})();
+</script>
+</body>
+</html>
