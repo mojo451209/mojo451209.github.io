@@ -18,6 +18,7 @@
   .invite .open { display: inline-block; margin-top: 10px; font-weight: 700; }
   .invite code { font-size: 1.3rem; letter-spacing: 3px; }
 </style>
+<script src="/assets/sb.js" data-ct="friend_invite" defer></script>
 </head>
 <body>
 <header class="site"><div class="wrap">
@@ -43,7 +44,7 @@
   if (code) document.getElementById("codeline").innerHTML = "Friend code: <code>" + code + "</code>";
   document.getElementById("open").href = code ? "dailyblocks://f/" + code : "dailyblocks://";
   document.getElementById("get").addEventListener("click", function () {
-    var go = function () { location.href = store; };
+    var go = function () { if (window.dbTrackClick) window.dbTrackClick('app_store'); location.href = store; };
     if (link && navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(link).then(go, go);
     } else {
