@@ -52,7 +52,7 @@ body {
 #status-word .d { color: #FFB86B; }
 #status-tag { font-weight: 800; font-size: 16px; color: #C9CCF2; margin-top: -10px; }
 #status-bar { width: min(68vw, 300px); height: 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); overflow: hidden; margin-top: 8px; }
-#status-fill { height: 100%; width: 4%; border-radius: 999px; background: linear-gradient(#72E894, #34C262); transition: width 0.25s ease; }
+#status-fill { height: 100%; width: 4%; border-radius: 999px; background: linear-gradient(#72E894, #34C262); }
 #status-bar.busy #status-fill { width: 100% !important; background: linear-gradient(90deg, #34C262 0%, #34C262 30%, #A8F7C0 50%, #34C262 70%, #34C262 100%); background-size: 250% 100%; animation: db-shine 1.4s linear infinite; }
 @keyframes db-shine { 0% { background-position: 100% 0; } 100% { background-position: -150% 0; } }
 #status-text { font-weight: 800; font-size: 15px; color: #C9CCF2; min-height: 20px; }
@@ -233,7 +233,8 @@ const engine = new Engine(GODOT_CONFIG);
 		setStatusMode('progress');
 		engine.startGame({
 			'onProgress': function (current, total) {
-				if (current > 0 && total > 0) {
+				// No width animation: the browser freezes while it starts the game, so an animated bar would stop part-way while the text already says 100%.
+				if (current > 0 && total > 0 && !statusBar.classList.contains('busy')) {
 					const pct = Math.max(4, Math.min(100, Math.round((current / total) * 100)));
 					statusFill.style.width = pct + '%';
 					statusText.textContent = 'Loading today\'s puzzle… ' + pct + '%';
@@ -241,6 +242,7 @@ const engine = new Engine(GODOT_CONFIG);
 			},
 		}).then(() => {
 			// Downloaded: the game sets up its effects next. The loader stays until it says it's ready.
+			statusFill.style.width = '100%';
 			statusBar.classList.add('busy');
 			statusText.textContent = 'Setting up the board…';
 			window.__dbReady = () => setStatusMode('hidden');
