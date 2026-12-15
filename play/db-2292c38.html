@@ -52,7 +52,7 @@ body {
 #status-word .d { color: #FFB86B; }
 #status-tag { font-weight: 800; font-size: 16px; color: #C9CCF2; margin-top: -10px; }
 #status-bar { width: min(68vw, 300px); height: 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); overflow: hidden; margin-top: 8px; }
-#status-fill { height: 100%; width: 4%; border-radius: 999px; background: linear-gradient(#72E894, #34C262); transition: width 0.25s ease; }
+#status-fill { height: 100%; width: 4%; border-radius: 999px; background: linear-gradient(#72E894, #34C262); }
 #status-bar.busy #status-fill { width: 100% !important; background: linear-gradient(90deg, #34C262 0%, #34C262 30%, #A8F7C0 50%, #34C262 70%, #34C262 100%); background-size: 250% 100%; animation: db-shine 1.4s linear infinite; }
 @keyframes db-shine { 0% { background-position: 100% 0; } 100% { background-position: -150% 0; } }
 #status-text { font-weight: 800; font-size: 15px; color: #C9CCF2; min-height: 20px; }
@@ -69,9 +69,9 @@ body {
 }
 		</style>
 		<script src="/assets/sb.js" defer></script>
-		<link id="-gd-engine-icon" rel="icon" type="image/png" href="db-cce65f7.icon.png" />
-<link rel="apple-touch-icon" href="db-cce65f7.apple-touch-icon.png"/>
-<link rel="manifest" href="db-cce65f7.manifest.json">
+		<link id="-gd-engine-icon" rel="icon" type="image/png" href="db-2292c38.icon.png" />
+<link rel="apple-touch-icon" href="db-2292c38.apple-touch-icon.png"/>
+<link rel="manifest" href="db-2292c38.manifest.json">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -136,9 +136,9 @@ html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
 			<div id="status-notice"></div>
 		</div>
 
-		<script src="db-cce65f7.js"></script>
+		<script src="db-2292c38.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"db-cce65f7","experimentalVK":false,"fileSizes":{"db-cce65f7.pck":21338244,"db-cce65f7.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"db-cce65f7.service.worker.js"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"db-2292c38","experimentalVK":false,"fileSizes":{"db-2292c38.pck":21340564,"db-2292c38.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"db-2292c38.service.worker.js"};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -233,7 +233,8 @@ const engine = new Engine(GODOT_CONFIG);
 		setStatusMode('progress');
 		engine.startGame({
 			'onProgress': function (current, total) {
-				if (current > 0 && total > 0) {
+				// No width animation: the browser freezes while it starts the game, so an animated bar would stop part-way while the text already says 100%.
+				if (current > 0 && total > 0 && !statusBar.classList.contains('busy')) {
 					const pct = Math.max(4, Math.min(100, Math.round((current / total) * 100)));
 					statusFill.style.width = pct + '%';
 					statusText.textContent = 'Loading today\'s puzzle… ' + pct + '%';
@@ -241,6 +242,7 @@ const engine = new Engine(GODOT_CONFIG);
 			},
 		}).then(() => {
 			// Downloaded: the game sets up its effects next. The loader stays until it says it's ready.
+			statusFill.style.width = '100%';
 			statusBar.classList.add('busy');
 			statusText.textContent = 'Setting up the board…';
 			window.__dbReady = () => setStatusMode('hidden');
