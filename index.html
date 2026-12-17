@@ -24,6 +24,17 @@ a{color:inherit}
 .col{max-width:680px;margin:0 auto;padding:0 22px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>
+/* iPhone first (Dec 17, 2026): the game is an iPhone app, so on an iPhone or iPad the page leads
+   with the App Store button and the browser version is a small link under it. Every other device
+   can't install it, so there the browser version leads. Most ad clicks arrive in an in-app
+   browser, so this goes by the device, not by Safari. */
+(function () {
+  var ua = navigator.userAgent || '';
+  var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  document.documentElement.className += ios ? ' ios' : ' other';
+})();
+</script>
 <script src="/assets/sb.js" defer></script>
 </head>
 <body>
@@ -58,6 +69,22 @@ a{color:inherit}
 .play:hover{background:rgba(255,255,255,.18)}
 .play:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(4,6,30,.55)}
 .play svg{width:20px;height:20px;flex:none}
+.cta{display:flex;flex-direction:column;align-items:center}
+.play .short{display:none}
+/* iPhone and iPad: App Store button, the fine print, then a quiet link to the browser version. */
+.ios .get{font-size:21px;padding:19px 34px;min-height:64px;width:min(100%,380px);justify-content:center}
+.ios .fine{order:2}
+.ios .play{order:3;margin-top:10px;min-height:44px;padding:8px 12px;font-size:15px;font-weight:800;color:var(--soft);background:none;border:0;box-shadow:none;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-underline-offset:3px}
+.ios .play:hover{background:none}
+.ios .play svg,.ios .play .long{display:none}
+.ios .play .short{display:inline}
+/* Everything else: the browser version leads, the App Store button follows. */
+.other .play{order:1;margin-top:0;font-size:19px;padding:16px 28px;min-height:56px;border:0;background:linear-gradient(#72E894,#34C262);text-shadow:0 2px 0 rgba(10,70,35,.55);box-shadow:0 6px 0 #1F8A47,0 14px 26px rgba(2,4,24,.4)}
+.other .play:hover{background:linear-gradient(#72E894,#34C262);filter:brightness(1.05)}
+.other .get{order:2;margin-top:18px;font-size:17px;padding:13px 24px;min-height:52px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.55);box-shadow:0 5px 0 rgba(4,6,30,.55);text-shadow:none}
+.other .get svg{filter:none}
+.other .fine{order:3}
+@media (max-width:420px){.ios .get{font-size:19px;padding:17px 22px}}
 </style>
 <section class="dl" id="download"><div class="col">
   <div class="lock">
@@ -65,9 +92,11 @@ a{color:inherit}
     <h2 class="name"><span style="white-space:nowrap"><span class="d">Daily</span> <span style="color:#FF5B4F">B</span><span style="color:#FF9A2E">l</span><span style="color:#FFD23F">o</span><span style="color:#6FD957">c</span><span style="color:#2FD3D0">k</span><span style="color:#3D8BFF">s</span>:</span> <span style="white-space:nowrap">Block Puzzle</span></h2>
   </div>
   <p class="tag lilita">No ads. Only blocks.</p>
+  <div class="cta">
   <a class="get" href="https://apps.apple.com/app/apple-store/id6844117190?pt=129944815&amp;ct=site&amp;mt=8"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 0 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1zM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2z"/></svg>Get it free on the App Store</a>
-  <br><a class="play" href="play/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z"/></svg>Play today's puzzle in your browser</a>
+  <a class="play" href="play/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z"/></svg><span class="long">Play today's puzzle in your browser</span><span class="short">or try today's puzzle in your browser</span></a>
   <p class="fine">Free on iPhone. The app adds the live leaderboard, friends, stats and cosmetics you can buy that stay yours, and it keeps the ranked cosmetics you unlock. Everyone gets 2 leaderboard attempts a day; subscribe in the app for unlimited daily attempts.</p>
+  </div>
 </div></section>
 
 <style>
@@ -117,6 +146,9 @@ footer .links{font-size:14px}
     for (var i = 0; i < links.length; i++) {
       links[i].href = links[i].href.replace(/([?&]ct=)[^&]*/, '$1' + ct);
     }
+    /* The browser version keeps the token too, so web players count under their channel. */
+    var plays = document.querySelectorAll('a.play');
+    for (var j = 0; j < plays.length; j++) plays[j].setAttribute('href', 'play/?ct=' + ct);
   } catch (e) {}
 })();
 </script>
