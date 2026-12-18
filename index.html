@@ -145,6 +145,12 @@ footer .links{font-size:14px}
     var links = document.querySelectorAll('a[href*="apps.apple.com"][href*="ct="]');
     for (var i = 0; i < links.length; i++) {
       links[i].href = links[i].href.replace(/([?&]ct=)[^&]*/, '$1' + ct);
+      /* Meta visitors land on the "No ads only blocks" custom product page,
+         so the store repeats the ad's promise (Dec 18 test; other channels
+         keep the default page as the comparison). */
+      if (ct === 'meta' && links[i].href.indexOf('ppid=') < 0) {
+        links[i].href += '&ppid=3dba93da-1148-4f8c-9367-c9238b1f7606';
+      }
     }
     /* The browser version keeps the token too, so web players count under their channel. */
     var plays = document.querySelectorAll('a.play');
