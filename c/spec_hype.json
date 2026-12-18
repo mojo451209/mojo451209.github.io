@@ -1,0 +1,125 @@
+{
+ "name": "hype",
+ "title": "Hype friend",
+ "out": "/home/claude/ads/out2",
+ "frames": "/home/claude/daily-blocks/build/ad_clips/hype_legendary",
+ "game_end": 13.2,
+ "music": "/home/claude/mojo451209.github.io/music/ogg/grieg_mountain_king.ogg",
+ "music_offset": 139.1,
+ "music_gain": 0.55,
+ "captions": [
+  {
+   "from": 1.6,
+   "to": 3.4,
+   "text": "dude. you're SO close to legendary"
+  },
+  {
+   "from": 3.4,
+   "to": 4.9,
+   "text": "that board is cooked, bro."
+  },
+  {
+   "from": 4.9,
+   "to": 6.4,
+   "text": "where does that even go"
+  },
+  {
+   "from": 6.4,
+   "to": 7.8,
+   "text": "OHHH BRILLIANT. YES YES YES"
+  },
+  {
+   "from": 7.8,
+   "to": 8.7,
+   "text": "GO GO GO GO"
+  },
+  {
+   "from": 8.7,
+   "to": 10.9,
+   "text": "LEGENDARY!! YOU DID IT!!"
+  },
+  {
+   "from": 10.9,
+   "to": 12.0,
+   "text": "oh my god those blocks..."
+  },
+  {
+   "from": 12.0,
+   "to": 99,
+   "text": "LOOK AT THAT BACKGROUND"
+  }
+ ],
+ "sfx": [
+  {
+   "t": 2.47,
+   "file": "place_1.wav",
+   "gain": 0.9
+  },
+  {
+   "t": 4.1,
+   "file": "place_2.wav",
+   "gain": 0.9
+  },
+  {
+   "t": 4.1,
+   "file": "crumble_radiant_1.wav",
+   "gain": 0.9
+  },
+  {
+   "t": 6.43,
+   "file": "place_3.wav",
+   "gain": 0.9
+  },
+  {
+   "t": 6.43,
+   "file": "crumble_radiant_2.wav",
+   "gain": 0.9
+  },
+  {
+   "t": 6.43,
+   "file": "crown_ding.wav",
+   "gain": 1.0,
+   "pitch": 1.12
+  },
+  {
+   "t": 8.7,
+   "file": "place_4.wav",
+   "gain": 0.9
+  },
+  {
+   "t": 8.7,
+   "file": "crumble_radiant_3.wav",
+   "gain": 0.9
+  },
+  {
+   "t": 8.8,
+   "file": "tier_up_D.wav",
+   "gain": 1.0
+  },
+  {
+   "t": 9.33,
+   "file": "tier_accent_legendary.wav",
+   "gain": 1.0
+  },
+  {
+   "t": 9.9,
+   "file": "world_fanfare_D.wav",
+   "gain": 0.9
+  },
+  {
+   "t": 10.2,
+   "file": "firework_burst_1.wav",
+   "gain": 0.7
+  },
+  {
+   "t": 10.9,
+   "file": "firework_burst_2.wav",
+   "gain": 0.7
+  },
+  {
+   "t": 11.6,
+   "file": "firework_burst_3.wav",
+   "gain": 0.7
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{"name":"already","title":"Already Radiant","out":"/home/claude/ads/out2","frames":"/home/claude/daily-blocks/build/ad_clips/already_radiant",
+ "game_end":13.4,
+ "music":"/home/claude/mojo451209.github.io/music/ogg/vivaldi_winter_1.ogg","music_offset":171.6,"music_at":8.6,"music_gain":0.6,"music_fade_in":0.05,
+ "captions":[
+  {"from":1.6,"to":2.8,"text":"do you see it?? he's almost radiant"},
+  {"from":2.8,"to":3.6,"text":"bro. i'm already radiant."},
+  {"from":3.6,"to":4.4,"text":"look at the pieces."},
+  {"from":4.4,"to":5.3,"text":"wait... no no NOOO"},
+  {"from":5.3,"to":6.5,"text":"...why would you put it there"},
+  {"from":6.5,"to":7.6,"text":"bro you're boxing yourself in"},
+  {"from":7.6,"to":8.6,"text":"watch."},
+  {"from":8.6,"to":10.0,"text":"NO. WAY. NO WAAAY"},
+  {"from":10.0,"to":11.9,"text":"THE BOARD CHANGED TOO??"},
+  {"from":11.9,"to":99,"text":"radiant."}],
+ "sfx":[
+  {"t":5.17,"file":"place_2.wav","gain":0.9},
+  {"t":7.50,"file":"place_3.wav","gain":0.9},
+  {"t":8.63,"file":"place_5.wav","gain":0.9},{"t":8.63,"file":"crumble_radiant_1.wav","gain":0.9},{"t":8.70,"file":"crumble_radiant_2.wav","gain":0.8},{"t":8.78,"file":"crumble_radiant_3.wav","gain":0.8},
+  {"t":8.75,"file":"board_clear_D.wav","gain":0.9},
+  {"t":9.0,"file":"tier_up_D.wav","gain":0.9},{"t":9.53,"file":"tier_accent_radiant.wav","gain":1.0},
+  {"t":9.9,"file":"world_fanfare_D.wav","gain":0.8},
+  {"t":10.3,"file":"firework_burst_1.wav","gain":0.6},{"t":11.0,"file":"firework_burst_3.wav","gain":0.6}]}
