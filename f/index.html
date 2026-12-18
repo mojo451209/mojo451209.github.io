@@ -7,6 +7,19 @@
 <title>You're invited to Daily Blocks</title>
 <meta name="description" content="A friend wants to compare scores on Daily Blocks, the daily block puzzle that's the same for everyone.">
 <meta name="theme-color" content="#0c0d0b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Daily Blocks">
+<meta property="og:title" content="Add me on Daily Blocks">
+<meta property="og:description" content="Tap to add me and play today's puzzle. Free on iPhone, no ads.">
+<meta property="og:url" content="https://playdailyblocks.com/f/">
+<meta property="og:image" content="https://playdailyblocks.com/assets/invite-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Add me on Daily Blocks: one free block puzzle a day, the same for everyone">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Add me on Daily Blocks">
+<meta name="twitter:description" content="Tap to add me and play today's puzzle. Free on iPhone, no ads.">
+<meta name="twitter:image" content="https://playdailyblocks.com/assets/invite-card.png">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="stylesheet" href="/assets/site.css">
 <style>
@@ -28,18 +41,19 @@
 <h1>You're invited</h1>
 <p>A friend wants to compare scores on Daily Blocks: one free block puzzle a day, the same for everyone. No ads. Only blocks.</p>
 <button class="get" id="get">GET DAILY BLOCKS</button>
-<p class="small">When the game opens for the first time, tap <b>Allow Paste</b> and your friend is added.</p>
+<p class="small">Once it's installed, come back and tap your friend's link again, or enter their code in Friends &rsaquo; ENTER A CODE.</p>
 <p class="small">Already have it? <a class="open" id="open" href="#">Open Daily Blocks</a></p>
 <p class="small" id="codeline"></p>
 </div></main>
 <script>
 // Friend links (Daily Blocks, DESIGN.md, Friends): with the game installed, playdailyblocks.com/f/CODE
 // opens the game straight away (Universal Links) and this page never shows. Without it, GET DAILY
-// BLOCKS copies the invite (the game finds it on its first launch) and opens the App Store.
+// BLOCKS copies the invite and opens the App Store. Links are sent as /f/?c=CODE so this page
+// answers 200 and Messages can build its preview from the og tags above (Dec 17).
 (function () {
   var m = /[?&]c=([2-9A-HJ-NP-Za-hj-np-z]{6})/.exec(location.search) || /\/f\/([2-9A-HJ-NP-Za-hj-np-z]{6})/.exec(location.pathname);
   var code = m ? m[1].toUpperCase() : "";
-  var link = code ? "https://playdailyblocks.com/f/" + code : "";
+  var link = code ? "https://playdailyblocks.com/f/?c=" + code : "";
   var store = "https://apps.apple.com/app/apple-store/id6844117190?pt=129944815&ct=friend_invite&mt=8";
   if (code) document.getElementById("codeline").innerHTML = "Friend code: <code>" + code + "</code>";
   document.getElementById("open").href = code ? "dailyblocks://f/" + code : "dailyblocks://";
