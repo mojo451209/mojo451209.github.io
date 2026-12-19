@@ -148,7 +148,8 @@ footer .links{font-size:14px}
       /* Meta visitors land on the "No ads only blocks" custom product page,
          so the store repeats the ad's promise (Dec 18 test; other channels
          keep the default page as the comparison). */
-      if (ct === 'meta' && links[i].href.indexOf('ppid=') < 0) {
+      /* Per-ad tags (meta_a10, meta_a11, ... from Dec 19's trial) count as Meta too. */
+      if (/^meta(_|$)/.test(ct) && links[i].href.indexOf('ppid=') < 0) {
         links[i].href += '&ppid=3dba93da-1148-4f8c-9367-c9238b1f7606';
       }
     }
