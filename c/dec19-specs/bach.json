@@ -1,0 +1,12 @@
+{"name":"bach","file":"Ad 10 - Bach in my day","title":"Bach in my day",
+ "frames":"/home/claude/daily-blocks/build/ad_clips/bach_default","game_end":12.3,
+ "music":"/home/claude/daily-blocks/assets/audio/classical/bach_wtc1_prelude_01.ogg","music_offset":0,"music_gain":0.6,
+ "crumble":"silver",
+ "lines":[
+  {"t":1.7,"who":"friend","text":"what are you listening to"},
+  {"t":3.0,"who":"me","text":"bach."},
+  {"t":4.4,"who":"friend","text":"bach in my day, puzzle games had ads"},
+  {"t":6.9,"who":"me","text":"this one doesn't."},
+  {"t":8.6,"who":"friend","text":"wait. none?"},
+  {"t":10.1,"who":"me","text":"none. free btw."}
+ ]}

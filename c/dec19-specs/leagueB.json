@@ -1,0 +1,56 @@
+{
+ "name": "leagueB",
+ "file": "Ad 16B - League meme (B)",
+ "title": "League meme B",
+ "header": "how i knew she was top 20%",
+ "layout_916": {
+  "band": [
+   212,
+   432
+  ]
+ },
+ "layout_45": {
+  "band": [
+   84,
+   292
+  ]
+ },
+ "frames": "/home/claude/daily-blocks/build/ad_clips/league",
+ "game_end": 12.55,
+ "music": "/home/claude/daily-blocks/assets/audio/classical/satie_gnossienne_1.ogg",
+ "music_offset": 0,
+ "music_gain": 0.65,
+ "crumble": "gold",
+ "lines": [
+  {
+   "t": 1.7,
+   "who": "friend",
+   "text": "wait, we got the same puzzle?"
+  },
+  {
+   "t": 3.6,
+   "who": "me",
+   "text": "everyone does. same pieces, same order."
+  },
+  {
+   "t": 6.0,
+   "who": "friend",
+   "text": "then how are you gold already"
+  },
+  {
+   "t": 8.2,
+   "who": "me",
+   "text": "no excuses."
+  },
+  {
+   "t": 9.8,
+   "who": "friend",
+   "text": "...and no ads?"
+  },
+  {
+   "t": 11.0,
+   "who": "me",
+   "text": "none. free btw."
+  }
+ ]
+}

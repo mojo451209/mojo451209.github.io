@@ -1,0 +1,51 @@
+{
+ "name": "receipt",
+ "file": "Ad 14 - Lunch break receipt",
+ "title": "Lunch break receipt",
+ "frames": "/home/claude/daily-blocks/build/ad_clips/receipt",
+ "game_end": 13.3,
+ "hold": 3.0,
+ "music": "/home/claude/daily-blocks/assets/audio/classical/mozart_quartet_k421_andante.ogg",
+ "music_offset": 0,
+ "music_gain": 0.6,
+ "crumble": "bronze",
+ "overlays": [
+  {
+   "916": "/home/claude/ads/ov/rc916/f%04d.png",
+   "45": "/home/claude/ads/ov/rc45/f%04d.png",
+   "at": 0
+  }
+ ],
+ "lines": [
+  {
+   "t": 1.7,
+   "who": "friend",
+   "text": "where'd your lunch break go?"
+  },
+  {
+   "t": 3.6,
+   "who": "me",
+   "text": "right here. want the receipt?"
+  },
+  {
+   "t": 6.0,
+   "who": "friend",
+   "text": "...yes?"
+  },
+  {
+   "t": 12.6,
+   "who": "me",
+   "text": "here."
+  },
+  {
+   "t": 13.8,
+   "who": "friend",
+   "text": "ads watched: zero?"
+  },
+  {
+   "t": 14.7,
+   "who": "me",
+   "text": "zero. free btw."
+  }
+ ]
+}

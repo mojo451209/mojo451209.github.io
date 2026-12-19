@@ -1,0 +1,13 @@
+{"name":"timer","file":"Ad 15 - The only timer","title":"The only timer",
+ "frames":"/home/claude/daily-blocks/build/ad_clips/timer","game_end":14.2,
+ "music":"/home/claude/daily-blocks/assets/audio/classical/satie_gymnopedie_1.ogg","music_offset":0,"music_gain":0.65,
+ "crumble":"wood",
+ "overlays":[{"916":"/home/claude/ads/ov/tm916/f%04d.png","45":"/home/claude/ads/ov/tm45/f%04d.png","at":0}],
+ "lines":[
+  {"t":1.7,"who":"friend","text":"you only get 15 minutes for break?"},
+  {"t":3.6,"who":"me","text":"the only timer here is my break."},
+  {"t":6.0,"who":"friend","text":"no level timer? no countdown?"},
+  {"t":8.0,"who":"me","text":"no timers. no ads."},
+  {"t":10.0,"who":"me","text":"just blocks."},
+  {"t":12.0,"who":"friend","text":"...scoot over."}
+ ]}

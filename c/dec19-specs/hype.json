@@ -1,0 +1,23 @@
+{"name":"hype","file":"Ad 11 - Hype friend","title":"Hype friend",
+ "frames":"/home/claude/daily-blocks/build/ad_clips/hype_legendary","game_end":13.95,
+ "music":"/home/claude/ads/music/grieg_mountain_king.m4a","music_offset":139.1,"music_gain":0.55,
+ "crumble":"radiant",
+ "lines":[
+  {"t":1.7,"who":"friend","text":"dude. you're SO close to legendary"},
+  {"t":3.0,"who":"me","text":"i know."},
+  {"t":4.2,"who":"friend","text":"that board is cooked, bro."},
+  {"t":5.3,"who":"friend","text":"where does that even go"},
+  {"t":6.5,"who":"friend","text":"OHHH BRILLIANT. YES YES YES"},
+  {"t":7.8,"who":"friend","text":"GO GO GO GO"},
+  {"t":8.8,"who":"friend","text":"LEGENDARY!! YOU DID IT!!"},
+  {"t":10.5,"who":"me","text":"LET'S GOOO"},
+  {"t":11.7,"who":"friend","text":"LOOK AT THAT BACKGROUND"}
+ ],
+ "extra_sfx":[
+  {"t":8.8,"file":"tier_up_D.wav","gain":1.0},
+  {"t":9.33,"file":"tier_accent_legendary.wav","gain":1.0},
+  {"t":9.9,"file":"world_fanfare_D.wav","gain":0.9},
+  {"t":10.2,"file":"firework_burst_1.wav","gain":0.7},
+  {"t":10.9,"file":"firework_burst_2.wav","gain":0.7},
+  {"t":11.6,"file":"firework_burst_3.wav","gain":0.7}
+ ]}
