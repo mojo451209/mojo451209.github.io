@@ -122,14 +122,62 @@ def tagline(L):
     return im
 
 
+
+SPEC_DIR = os.path.dirname(os.path.abspath(__file__)) + "/dec20-specs"
+
+
+def clean_card_bg():
+    """Dec 20 (John: "the last screen is a bit pixelated"): the end card drawn fresh at full size
+    from the real app icon and the game's own wordmark (tools/ad_clips.gd AD_CLIP=wordmark), in place
+    of a frame grabbed from an old video."""
+    W, H = 1080, 1920
+    stops = [(0, (14, 22, 76)), (900, (21, 23, 89)), (1500, (70, 46, 109)), (1919, (128, 70, 106))]
+    bg = Image.new("RGB", (W, H))
+    px = []
+    for y in range(H):
+        for i in range(len(stops) - 1):
+            y0, c0 = stops[i]
+            y1, c1 = stops[i + 1]
+            if y0 <= y <= y1:
+                t = (y - y0) / max(1, y1 - y0)
+                px.append(tuple(int(c0[k] + (c1[k] - c0[k]) * t) for k in range(3)))
+                break
+    for y, c in enumerate(px):
+        bg.paste(c, (0, y, W, y + 1))
+    glow = Image.new("L", (W, H), 0)
+    gd = ImageDraw.Draw(glow)
+    gd.ellipse((W / 2 - 700, H - 420, W / 2 + 700, H + 700), fill=90)
+    glow = glow.filter(ImageFilter.GaussianBlur(160))
+    bg = Image.composite(Image.new("RGB", (W, H), (230, 120, 110)), bg, glow)
+    d = ImageDraw.Draw(bg)
+    import random
+    rng = random.Random(7)
+    for _ in range(70):
+        x, y, r = rng.randrange(W), rng.randrange(0, 1300), rng.choice([1, 1, 1.5, 2])
+        a = rng.randrange(90, 200)
+        d.ellipse((x - r, y - r, x + r, y + r), fill=(a, a, min(255, a + 40)))
+    card = bg.convert("RGBA")
+    # the app icon, rounded like on the home screen, with a soft shadow
+    icon = Image.open(SPEC_DIR + "/icon_1024.png").convert("RGBA").resize((400, 400), Image.LANCZOS)
+    mask = Image.new("L", (400, 400), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, 399, 399), radius=90, fill=255)
+    icon.putalpha(mask)
+    sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rounded_rectangle((340, 420, 740, 820), radius=90, fill=(0, 0, 0, 150))
+    sh = sh.filter(ImageFilter.GaussianBlur(28))
+    card.alpha_composite(sh)
+    card.alpha_composite(icon, (340, 400))
+    wm = Image.open(SPEC_DIR + "/wordmark.png").convert("RGBA")
+    ww = 700
+    wm = wm.resize((ww, int(wm.height * ww / wm.width)), Image.LANCZOS)
+    card.alpha_composite(wm, ((W - ww) // 2, 1225 - wm.height))
+    return card.convert("RGB")
+
+
 def end_card(L):
-    """The standard card: icon and wordmark from the Bach to back master, lines redrawn with + Web."""
-    src = Image.open("/home/claude/ads/card_src.png").convert("RGB")
-    card = src.copy()
-    px = src.load()
+    """The standard card: the real icon and wordmark (clean_card_bg), the two standard lines, an optional sign-off."""
+    card = clean_card_bg()
     d = ImageDraw.Draw(card)
-    for y in range(1180, 1920):
-        d.line([(0, y), (1079, y)], fill=px[40, y])
     fa = font(FONT_B, 54)
     fb = font(FONT_SB, 42)
     for t, f, y, c in [("No ads. Only blocks.", fa, 1262, (255, 255, 255)), ("Free on iPhone + Web", fb, 1360, (196, 190, 235))]:
