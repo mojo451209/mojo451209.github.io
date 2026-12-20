@@ -1,0 +1,47 @@
+{
+ "frames": "/home/claude/daily-blocks/build/ad_clips/wg_cut",
+ "game_start": 0,
+ "game_end": 15.4,
+ "game_sfx": false,
+ "out": "/home/claude/ads/out",
+ "music": "/home/claude/daily-blocks/assets/audio/classical/clementi_sonatina_op36_no1_andante.ogg",
+ "music_offset": 0,
+ "music_gain": 0.75,
+ "card_head": "Winter Pack: free.\nFinish one daily puzzle by Jan 3.",
+ "hold": 1.2,
+ "name": "winterB",
+ "file": "a20-winter-pack-already-play",
+ "title": "Winter Pack: already play?",
+ "lines": [
+  {
+   "t": 1.7,
+   "who": "friend",
+   "text": "i already play every day. do i get the winter pack too?"
+  },
+  {
+   "t": 4.2,
+   "who": "me",
+   "text": "new or old player. doesn't matter."
+  },
+  {
+   "t": 6.0,
+   "who": "me",
+   "text": "finish one daily puzzle before jan 3 and it's yours."
+  },
+  {
+   "t": 11.4,
+   "who": "friend",
+   "text": "LAUNCH GIFT. let's go."
+  },
+  {
+   "t": 12.9,
+   "who": "friend",
+   "text": "and it's actually free?"
+  },
+  {
+   "t": 14.2,
+   "who": "me",
+   "text": "free. no ads either."
+  }
+ ]
+}
