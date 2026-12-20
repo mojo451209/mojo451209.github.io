@@ -1,0 +1,86 @@
+{
+ "name": "rage2",
+ "file": "a21-rage-bait-v2",
+ "title": "Rage bait",
+ "out": "/home/claude/ads/out",
+ "frames": "/home/claude/daily-blocks/build/ad_clips/rage_bait",
+ "formats": [
+  "916"
+ ],
+ "game_start": 0.9,
+ "game_end": 24.0,
+ "game_sfx": false,
+ "music": "/home/claude/ads/music/chopin_waltz_a_minor_b150.ogg",
+ "music_offset": 0.0,
+ "music_gain": 0.62,
+ "music_stop": 19.05,
+ "header": "NO ADS. ONLY BLOCKS. FREE.",
+ "card_head": "How high can you climb?\nNew puzzle daily.",
+ "lines": [
+  {
+   "t": 1.7,
+   "who": "me",
+   "text": "watch. i have a system"
+  },
+  {
+   "t": 3.5,
+   "who": "friend",
+   "text": "...that cleared a line right there"
+  },
+  {
+   "t": 5.0,
+   "who": "me",
+   "text": "i know what i'm doing"
+  },
+  {
+   "t": 6.9,
+   "who": "friend",
+   "text": "it LIT UP. it literally lit up"
+  },
+  {
+   "t": 8.5,
+   "who": "me",
+   "text": "trust the process"
+  },
+  {
+   "t": 10.5,
+   "who": "friend",
+   "text": "bro."
+  },
+  {
+   "t": 12.4,
+   "who": "me",
+   "text": "ok this one's going right there"
+  },
+  {
+   "t": 14.5,
+   "who": "friend",
+   "text": "why do you keep doing that"
+  },
+  {
+   "t": 16.1,
+   "who": "me",
+   "text": "two lines. easy."
+  },
+  {
+   "t": 18.1,
+   "who": "friend",
+   "text": "no. no no no"
+  },
+  {
+   "t": 19.3,
+   "who": "friend",
+   "text": "NOOOOOO"
+  },
+  {
+   "t": 20.8,
+   "who": "me",
+   "text": "...the long one doesn't fit"
+  },
+  {
+   "t": 22.2,
+   "who": "friend",
+   "text": "you hovered EVERY right spot"
+  }
+ ]
+}
