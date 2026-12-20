@@ -1,0 +1,46 @@
+{
+ "name": "timer3",
+ "file": "a15-happy-place-v2",
+ "title": "Happy place",
+ "out": "/home/claude/ads/out",
+ "frames": "/home/claude/daily-blocks/build/ad_clips/timer_mono",
+ "game_start": 0.6,
+ "game_end": 16.0,
+ "game_sfx": false,
+ "music": "/home/claude/daily-blocks/assets/audio/classical/bach_air_on_the_g_string.ogg",
+ "music_offset": 0,
+ "music_gain": 0.75,
+ "crumble": "wood",
+ "lines": [
+  {
+   "t": 1.7,
+   "who": "friend",
+   "text": "you get 15 minutes for a break and this is how you spend it"
+  },
+  {
+   "t": 4.6,
+   "who": "me",
+   "text": "absolutely man. check it out"
+  },
+  {
+   "t": 6.4,
+   "who": "me",
+   "text": "this is my happy place"
+  },
+  {
+   "t": 8.6,
+   "who": "friend",
+   "text": "...ok this is weirdly calming"
+  },
+  {
+   "t": 10.6,
+   "who": "friend",
+   "text": "these cosmetics are actually so sick too"
+  },
+  {
+   "t": 12.8,
+   "who": "me",
+   "text": "no ads. no timers. just blocks."
+  }
+ ]
+}

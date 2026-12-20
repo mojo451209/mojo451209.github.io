@@ -135,16 +135,18 @@ def end_card(L):
     for t, f, y, c in [("No ads. Only blocks.", fa, 1262, (255, 255, 255)), ("Free on iPhone + Web", fb, 1360, (196, 190, 235))]:
         w = d.textlength(t, font=f)
         d.text(((1080 - w) / 2, y), t, font=f, fill=c)
-    if spec.get("card_head"):  # Dec 20: an ad's own sign-off ("Go legendary.") under the standard lines
-        t = spec["card_head"]
+    if spec.get("card_head"):  # Dec 20: an ad's own sign-off under the standard lines ("\n" = second line)
+        heads = spec["card_head"].split("\n")
         sz = 84
         fh = font(FONT_XB, sz)
-        while d.textlength(t, font=fh) > 960 and sz > 40:  # long sign-offs shrink to fit
+        while max(d.textlength(t, font=fh) for t in heads) > 960 and sz > 40:  # long sign-offs shrink to fit
             sz -= 2
             fh = font(FONT_XB, sz)
-        w = d.textlength(t, font=fh)
-        d.text(((1080 - w) / 2 + 3, 1478), t, font=fh, fill=(0, 0, 0))
-        d.text(((1080 - w) / 2, 1474), t, font=fh, fill=(255, 205, 90))
+        for j, t in enumerate(heads):
+            w = d.textlength(t, font=fh)
+            y = 1474 + j * int(sz * 1.15)
+            d.text(((1080 - w) / 2 + 3, y + 4), t, font=fh, fill=(0, 0, 0))
+            d.text(((1080 - w) / 2, y), t, font=fh, fill=(255, 205, 90))
     W, H = L["W"], L["H"]
     if (W, H) == (1080, 1920):
         return card
@@ -171,7 +173,7 @@ def build(fmt):
     gh = int(round(L["gw"] * 1920 / 1080 / 2) * 2)
     inputs = ["-framerate", str(FPS), "-i", spec["frames"] + "/f%04d.png",
               "-loop", "1", "-framerate", str(FPS), "-i", f"{wk}/tag.png"]
-    fc = [f"[0:v]trim=start={g0}:end={g1},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration={hold},split[ga][gb]",
+    fc = [f"[0:v]trim=start={g0}:end={g1},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration={hold}" + ("," + spec["grade"] if spec.get("grade") else "") + ",split[ga][gb]",
           f"[ga]scale={W // 4}:{H // 4}:force_original_aspect_ratio=increase,crop={W // 4}:{H // 4},boxblur=10:2,scale={W}:{H},eq=brightness=-0.22:saturation=0.8[bg]",
           f"[gb]scale={L['gw']}:{gh}[fg]",
           f"[bg][fg]overlay={L['gx']}:{L['gy']},format=rgba[g0]"]

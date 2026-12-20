@@ -1,0 +1,46 @@
+{
+ "name": "bach3",
+ "file": "a10-bach-in-my-day-v3",
+ "title": "Bach in my day",
+ "frames": "/home/claude/daily-blocks/build/ad_clips/bach_slow",
+ "game_end": 14.4,
+ "music": "/home/claude/daily-blocks/assets/audio/classical/bach_wtc1_prelude_01.ogg",
+ "music_offset": 0,
+ "music_gain": 0.7,
+ "crumble": "silver",
+ "lines": [
+  {
+   "t": 1.7,
+   "who": "friend",
+   "text": "wait, is that bach?"
+  },
+  {
+   "t": 3.2,
+   "who": "me",
+   "text": "prelude in C. the game just plays it."
+  },
+  {
+   "t": 5.3,
+   "who": "friend",
+   "text": "bach in my day, phone games came with ads"
+  },
+  {
+   "t": 7.7,
+   "who": "me",
+   "text": "not this one. zero ads."
+  },
+  {
+   "t": 9.6,
+   "who": "friend",
+   "text": "ok what's the catch"
+  },
+  {
+   "t": 11.3,
+   "who": "me",
+   "text": "no catch. new puzzle every day. free."
+  }
+ ],
+ "out": "/home/claude/ads/out",
+ "game_start": 0.3,
+ "game_sfx": false
+}

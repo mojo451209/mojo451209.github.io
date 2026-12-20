@@ -1,0 +1,66 @@
+{
+ "name": "retro",
+ "file": "a17-cosmetics-setup",
+ "title": "Scope my new cosmetics setup",
+ "out": "/home/claude/ads/out",
+ "frames": "/home/claude/daily-blocks/build/ad_clips/retro_cut",
+ "game_start": 0,
+ "game_end": 18.7,
+ "game_sfx": false,
+ "music": "/home/claude/daily-blocks/assets/audio/classical/chopin_nocturne_op9_no2.ogg",
+ "music_offset": 0,
+ "music_gain": 0.7,
+ "card_head": "Make it yours.",
+ "lines": [
+  {
+   "t": 1.7,
+   "who": "friend",
+   "text": "ok what's got you so hyped"
+  },
+  {
+   "t": 2.6,
+   "who": "me",
+   "text": "scope my new cosmetics setup"
+  },
+  {
+   "t": 3.9,
+   "who": "me",
+   "text": "retro blocks."
+  },
+  {
+   "t": 5.3,
+   "who": "friend",
+   "text": "ok those are clean"
+  },
+  {
+   "t": 6.9,
+   "who": "me",
+   "text": "neon grid."
+  },
+  {
+   "t": 9.0,
+   "who": "me",
+   "text": "retro horizon in the back."
+  },
+  {
+   "t": 11.0,
+   "who": "friend",
+   "text": "wait, is that a laser clear??"
+  },
+  {
+   "t": 12.3,
+   "who": "me",
+   "text": "neon laser. obviously."
+  },
+  {
+   "t": 13.9,
+   "who": "me",
+   "text": "then you just... play."
+  },
+  {
+   "t": 16.6,
+   "who": "friend",
+   "text": "ok i need this setup"
+  }
+ ]
+}

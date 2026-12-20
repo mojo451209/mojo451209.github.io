@@ -1,0 +1,47 @@
+{
+ "name": "legend",
+ "file": "a18-legendary-setup",
+ "title": "Legendary setup",
+ "out": "/home/claude/ads/out",
+ "frames": "/home/claude/daily-blocks/build/ad_clips/legend_cut",
+ "game_start": 0,
+ "game_end": 15.2,
+ "game_sfx": false,
+ "hold": 0.6,
+ "music": "/home/claude/daily-blocks/assets/audio/classical/dvorak_american_quartet_lento.ogg",
+ "music_offset": 0,
+ "music_gain": 0.75,
+ "card_head": "Go legendary.",
+ "lines": [
+  {
+   "t": 1.7,
+   "who": "friend",
+   "text": "ok let's see the setup"
+  },
+  {
+   "t": 2.5,
+   "who": "me",
+   "text": "scope it."
+  },
+  {
+   "t": 5.4,
+   "who": "friend",
+   "text": "wait, are those the LEGENDARY BLOCKS"
+  },
+  {
+   "t": 7.0,
+   "who": "me",
+   "text": "yeah man. just get top 10 in the world one day to get them"
+  },
+  {
+   "t": 11.2,
+   "who": "friend",
+   "text": "is that a lightning effect on them??"
+  },
+  {
+   "t": 13.2,
+   "who": "me",
+   "text": "yeah. time to grind."
+  }
+ ]
+}

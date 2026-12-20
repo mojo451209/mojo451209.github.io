@@ -1,0 +1,52 @@
+{
+ "name": "skip3",
+ "file": "a13-skip-in-5-v3",
+ "title": "Skip in 5",
+ "frames": "/home/claude/daily-blocks/build/ad_clips/skip_slow",
+ "game_end": 14.2,
+ "music": "/home/claude/daily-blocks/assets/audio/classical/chopin_waltz_op69_no1.ogg",
+ "music_offset": 0,
+ "music_gain": 0.6,
+ "crumble": "bronze",
+ "overlays": [
+  {
+   "916": "/home/claude/ads/ov/skip2_916/f%04d.png",
+   "45": "/home/claude/ads/ov/skip2_45/f%04d.png",
+   "at": 0
+  }
+ ],
+ "lines": [
+  {
+   "t": 1.7,
+   "who": "friend",
+   "text": "ugh. a 5 second ad before i can skip"
+  },
+  {
+   "t": 3.3,
+   "who": "me",
+   "text": "if you sit through this 5 second ad..."
+  },
+  {
+   "t": 5.0,
+   "who": "me",
+   "text": "that's 5 more seconds of ads than you'll ever see playing the game."
+  },
+  {
+   "t": 7.6,
+   "who": "friend",
+   "text": "wait. this game has zero ads?"
+  },
+  {
+   "t": 9.3,
+   "who": "me",
+   "text": "zero. and it's free, with a new daily puzzle every day."
+  },
+  {
+   "t": 12.0,
+   "who": "friend",
+   "text": "ok downloading."
+  }
+ ],
+ "out": "/home/claude/ads/out",
+ "game_sfx": false
+}

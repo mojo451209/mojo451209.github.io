@@ -1,0 +1,63 @@
+{
+ "name": "ornot2",
+ "file": "a11b-go-legendary-or-not-v2",
+ "title": "Go legendary... or not",
+ "out": "/home/claude/ads/out",
+ "frames": "/home/claude/daily-blocks/build/ad_clips/or_not",
+ "game_start": 0.8,
+ "game_end": 16.0,
+ "game_sfx": false,
+ "music": "/home/claude/ads/music/danse_macabre.mp3",
+ "music_offset": 223.72,
+ "music_gain": 0.62,
+ "music_stop": 10.33,
+ "card_head": "Go legendary\u2026 or not.",
+ "lines": [
+  {
+   "t": 1.7,
+   "who": "friend",
+   "text": "2 more pieces and you're legendary"
+  },
+  {
+   "t": 3.0,
+   "who": "me",
+   "text": "i know. relax."
+  },
+  {
+   "t": 4.6,
+   "who": "friend",
+   "text": "ok ok ok"
+  },
+  {
+   "t": 6.6,
+   "who": "friend",
+   "text": "it goes RIGHT THERE"
+  },
+  {
+   "t": 8.2,
+   "who": "friend",
+   "text": "YES. right there. drop it."
+  },
+  {
+   "t": 9.3,
+   "who": "me",
+   "text": "i see it."
+  },
+  {
+   "t": 10.5,
+   "who": "friend",
+   "text": "NOOOOOOOOOOOO"
+  },
+  {
+   "t": 11.5,
+   "who": "me",
+   "text": "NOOOOOOOOOOOO"
+  },
+  {
+   "t": 13.3,
+   "who": "friend",
+   "text": "one. piece."
+  }
+ ],
+ "grade": "eq=contrast=1.1:saturation=1.3:gamma=0.95"
+}

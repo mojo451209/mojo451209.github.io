@@ -1,0 +1,48 @@
+{
+ "name": "lb2",
+ "file": "a14-leaderboard-v2",
+ "title": "Leaderboard showcase",
+ "out": "/home/claude/ads/out",
+ "frames": "/home/claude/daily-blocks/build/ad_clips/lb_combo2",
+ "game_start": 0,
+ "game_end": 15.6,
+ "game_sfx": false,
+ "music": "/home/claude/daily-blocks/assets/audio/classical/grieg_morning_mood.ogg",
+ "music_offset": 0,
+ "music_gain": 0.7,
+ "card_head": "Out-strategize your friends.\nLet them know.",
+ "lines": [
+  {
+   "t": 1.7,
+   "who": "friend",
+   "text": "dude have you been here all lunch break playing this?"
+  },
+  {
+   "t": 3.4,
+   "who": "me",
+   "text": "yeah dude. i got to radiant"
+  },
+  {
+   "t": 5.4,
+   "who": "me",
+   "text": "AND got a higher score than rachel today"
+  },
+  {
+   "t": 8.2,
+   "who": "friend",
+   "text": "wait, you have a friends leaderboard?"
+  },
+  {
+   "t": 10.2,
+   "who": "me",
+   "text": "the whole crew's on it. same puzzle every day."
+  },
+  {
+   "t": 12.8,
+   "who": "friend",
+   "text": "rachel's gonna be so mad"
+  }
+ ],
+ "extra_sfx": [],
+ "grade": "eq=contrast=1.06:saturation=1.2"
+}

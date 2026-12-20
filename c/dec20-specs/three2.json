@@ -1,0 +1,52 @@
+{
+ "name": "three2",
+ "file": "a16-same-pieces-v2",
+ "title": "Same pieces",
+ "out": "/home/claude/ads/out",
+ "frames": "/home/claude/daily-blocks/build/ad_clips/three_call",
+ "game_start": 0.5,
+ "game_end": 15.6,
+ "game_sfx": false,
+ "music": "/home/claude/daily-blocks/assets/audio/classical/pachelbel_canon_in_d.ogg",
+ "music_offset": 0,
+ "music_gain": 0.7,
+ "card_head": "Same pieces. Everyone. Every day.",
+ "lines": [
+  {
+   "t": 1.7,
+   "who": "friend",
+   "text": "oh dude just wait. you're about to get another 3x3"
+  },
+  {
+   "t": 6.8,
+   "who": "me",
+   "text": "wait what?? how did you know??"
+  },
+  {
+   "t": 7.9,
+   "who": "friend",
+   "text": "well first of all, you can see what you're about to get"
+  },
+  {
+   "t": 9.7,
+   "who": "friend",
+   "text": "second, everyone gets the same pieces on the same puzzle. every single day."
+  },
+  {
+   "t": 11.9,
+   "who": "me",
+   "text": "wait, so we're getting the same board and pieces?"
+  },
+  {
+   "t": 13.3,
+   "who": "friend",
+   "text": "yep. and i got to radiant. sorry, what's your rating again today?"
+  },
+  {
+   "t": 15.5,
+   "who": "me",
+   "text": "...ask me again after my flight"
+  }
+ ],
+ "hold": 1.8
+}
