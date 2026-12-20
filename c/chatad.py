@@ -265,7 +265,7 @@ def build(fmt):
     amix = []
     inputs += ["-i", spec["music"]]
     fc.append(f"[{n}:a]aformat=channel_layouts=stereo,atrim=start={spec.get('music_offset', 0)}:duration={total},asetpts=PTS-STARTPTS,"
-              f"loudnorm=I=-16:TP=-2:LRA=11,volume={spec.get('music_gain', 0.6)},afade=t=in:d=0.3,"
+              f"{'' if spec.get('music_raw') else 'loudnorm=I=-16:TP=-2:LRA=11,'}volume={spec.get('music_gain', 0.6)},afade=t=in:d=0.3,"
               f"afade=t=out:st={total - 1.5}:d=1.5" + (f",afade=t=out:st={spec['music_stop']}:d=0.06" if spec.get("music_stop") else "") + ",aresample=44100[mus]")
     amix.append("[mus]")
     n += 1

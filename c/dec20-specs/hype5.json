@@ -1,0 +1,100 @@
+{
+ "name": "hype5",
+ "file": "a11-hype-friend-v5",
+ "title": "Hype friend v3",
+ "out": "/home/claude/ads/out",
+ "frames": "/home/claude/daily-blocks/build/ad_clips/hype_hard",
+ "game_start": 0.6,
+ "game_end": 18.4,
+ "music": "/home/claude/ads/music/pd/a11_vivaldi_winter_build.wav",
+ "music_offset": 0,
+ "music_gain": 1.0,
+ "game_sfx": false,
+ "card_head": "Go legendary.",
+ "grade": "eq=contrast=1.08:saturation=1.25:gamma=0.96",
+ "lines": [
+  {
+   "t": 1.7,
+   "who": "friend",
+   "text": "dude. you're ONE piece from legendary"
+  },
+  {
+   "t": 3.1,
+   "who": "me",
+   "text": "i know."
+  },
+  {
+   "t": 4.2,
+   "who": "friend",
+   "text": "that board is cooked, bro."
+  },
+  {
+   "t": 5.4,
+   "who": "friend",
+   "text": "a 3x3 AND that block? where does anything even go"
+  },
+  {
+   "t": 7.0,
+   "who": "me",
+   "text": "hold on."
+  },
+  {
+   "t": 8.4,
+   "who": "friend",
+   "text": "wait..."
+  },
+  {
+   "t": 9.8,
+   "who": "friend",
+   "text": "OHHH BRILLIANT. YES YES YES"
+  },
+  {
+   "t": 11.4,
+   "who": "friend",
+   "text": "LEGENDARY!! YOU DID IT!!"
+  },
+  {
+   "t": 13.0,
+   "who": "me",
+   "text": "LET'S GOOO"
+  },
+  {
+   "t": 14.6,
+   "who": "friend",
+   "text": "LOOK AT THAT BACKGROUND"
+  }
+ ],
+ "extra_sfx": [
+  {
+   "t": 9.67,
+   "file": "tier_up_D.wav",
+   "gain": 0.9
+  },
+  {
+   "t": 10.2,
+   "file": "tier_accent_legendary.wav",
+   "gain": 0.9
+  },
+  {
+   "t": 10.77,
+   "file": "world_fanfare_D.wav",
+   "gain": 0.8
+  },
+  {
+   "t": 11.07,
+   "file": "firework_burst_1.wav",
+   "gain": 0.6
+  },
+  {
+   "t": 11.77,
+   "file": "firework_burst_2.wav",
+   "gain": 0.6
+  },
+  {
+   "t": 12.469999999999999,
+   "file": "firework_burst_3.wav",
+   "gain": 0.6
+  }
+ ],
+ "music_raw": true
+}
