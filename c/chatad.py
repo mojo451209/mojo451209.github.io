@@ -105,7 +105,7 @@ def chat_state(k, lines, L):  # noqa
     return im
 
 
-def tagline(L):
+def tagline(L, words=("NO ADS.", "ONLY BLOCKS.", "FREE.")):
     W, H = L["W"], L["H"]
     im = Image.new("RGBA", (W, H), (0, 0, 0, 160))
     d = ImageDraw.Draw(im)
@@ -113,7 +113,13 @@ def tagline(L):
     f = font(FONT_XB, fs)
     lh = int(fs * 1.15)
     y = H // 2 - lh * 3 // 2
-    for t in ["NO ADS.", "ONLY BLOCKS.", "FREE."]:
+    if words != ("NO ADS.", "ONLY BLOCKS.", "FREE."):
+        while fs > 60 and max(d.textlength(t, font=f) for t in words) > W - 80:
+            fs -= 4
+            f = font(FONT_XB, fs)
+            lh = int(fs * 1.15)
+        y = H // 2 - lh * len(words) // 2
+    for t in words:
         x0, y0, x1, y1 = d.textbbox((0, 0), t, font=f)
         x = (W - (x1 - x0)) // 2 - x0
         d.text((x + 5, y + 6), t, font=f, fill=(0, 0, 0, 200))
@@ -242,6 +248,14 @@ def build(fmt):
         last, n = f"l{k}", n + 1
     tag_end = spec.get("tag_end", 1.6)
     fc.append(f"[1:v]trim=0:{tag_end},setpts=PTS-STARTPTS,fade=t=out:st={tag_end - 0.15}:d=0.15:alpha=1[tg]")
+    if spec.get("mid_tag"):  # Dec 20 (John, Happy place): a line that pops up mid-screen after the chat
+        mt = spec["mid_tag"]
+        tagline(L, tuple(mt["text"].split("\n"))).save(f"{wk}/midtag.png")
+        mt_t = float(mt["t"])
+        inputs += ["-loop", "1", "-framerate", str(FPS), "-t", f"{dur_game - mt_t:.3f}", "-i", f"{wk}/midtag.png"]
+        fc.append(f"[{n}:v]format=rgba,fade=t=in:st=0:d=0.25:alpha=1,setpts=PTS-STARTPTS+{mt_t}/TB[mt]")
+        fc.append(f"[{last}][mt]overlay=0:0:eof_action=pass[lmt]")
+        last, n = "lmt", n + 1
     fc.append(f"[{last}][tg]overlay=0:0:eof_action=pass,fps={FPS},format=yuv420p[gv]")
     inputs += ["-loop", "1", "-framerate", str(FPS), "-t", f"{card_len:.3f}", "-i", f"{wk}/card.png"]
     fc.append(f"[{n}:v]format=yuv420p,setpts=PTS-STARTPTS[cv]")

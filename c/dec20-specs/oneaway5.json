@@ -1,0 +1,89 @@
+{
+ "name": "oneaway5",
+ "file": "a12-one-away-v5",
+ "title": "One away",
+ "frames": "/home/claude/daily-blocks/build/ad_clips/one_away",
+ "game_end": 17.7,
+ "music": "/home/claude/daily-blocks/assets/audio/classical/brahms_symphony_3_poco_allegretto.ogg",
+ "music_offset": 212.6,
+ "music_gain": 0.75,
+ "crumble": "platinum",
+ "lines": [
+  {
+   "t": 1.7,
+   "who": "friend",
+   "text": "dude. 3 pieces from radiant"
+  },
+  {
+   "t": 3.3,
+   "who": "me",
+   "text": "i know."
+  },
+  {
+   "t": 5.4,
+   "who": "friend",
+   "text": "...why would you put it there"
+  },
+  {
+   "t": 6.6,
+   "who": "friend",
+   "text": "bro you're boxing yourself in"
+  },
+  {
+   "t": 7.7,
+   "who": "me",
+   "text": "watch."
+  },
+  {
+   "t": 8.8,
+   "who": "friend",
+   "text": "NO. WAY."
+  },
+  {
+   "t": 10.3,
+   "who": "friend",
+   "text": "omg dude you unlocked all the radiant cosmetics!"
+  },
+  {
+   "t": 12.2,
+   "who": "me",
+   "text": "radiant."
+  },
+  {
+   "t": 14.0,
+   "who": "friend",
+   "text": "those blocks are so sick!!"
+  }
+ ],
+ "extra_sfx": [
+  {
+   "t": 8.7,
+   "file": "tier_up_D.wav",
+   "gain": 1.0
+  },
+  {
+   "t": 9.2,
+   "file": "tier_accent_radiant.wav",
+   "gain": 1.0
+  },
+  {
+   "t": 9.6,
+   "file": "world_fanfare_D.wav",
+   "gain": 0.9
+  },
+  {
+   "t": 10.0,
+   "file": "firework_burst_1.wav",
+   "gain": 0.7
+  },
+  {
+   "t": 10.8,
+   "file": "firework_burst_2.wav",
+   "gain": 0.7
+  }
+ ],
+ "out": "/home/claude/ads/out",
+ "game_sfx": false,
+ "hold": 0,
+ "grade": "eq=contrast=1.05:saturation=1.15"
+}

@@ -1,0 +1,47 @@
+{
+ "name": "bach5",
+ "file": "a10-bach-v5",
+ "title": "Bach in my day",
+ "frames": "/home/claude/daily-blocks/build/ad_clips/bach_sp_cut",
+ "game_end": 15.8,
+ "music": "/home/claude/daily-blocks/assets/audio/classical/bach_wtc1_prelude_01.ogg",
+ "music_offset": 0,
+ "music_gain": 0.7,
+ "crumble": "silver",
+ "lines": [
+  {
+   "t": 1.7,
+   "who": "friend",
+   "text": "wait, what song is this?"
+  },
+  {
+   "t": 3.1,
+   "who": "me",
+   "text": "prelude in C. bach."
+  },
+  {
+   "t": 6.3,
+   "who": "friend",
+   "text": "alright so when do the annoying ads pop up?"
+  },
+  {
+   "t": 8.3,
+   "who": "me",
+   "text": "they never do. and it's free."
+  },
+  {
+   "t": 10.2,
+   "who": "friend",
+   "text": "ok so what's the catch?"
+  },
+  {
+   "t": 11.8,
+   "who": "me",
+   "text": "the catch is you have to add me as a friend, so you can see how much better i am than you every day"
+  }
+ ],
+ "out": "/home/claude/ads/out",
+ "game_start": 0,
+ "game_sfx": false,
+ "hold": 0.8
+}
