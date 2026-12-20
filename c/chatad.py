@@ -135,6 +135,16 @@ def end_card(L):
     for t, f, y, c in [("No ads. Only blocks.", fa, 1262, (255, 255, 255)), ("Free on iPhone + Web", fb, 1360, (196, 190, 235))]:
         w = d.textlength(t, font=f)
         d.text(((1080 - w) / 2, y), t, font=f, fill=c)
+    if spec.get("card_head"):  # Dec 20: an ad's own sign-off ("Go legendary.") under the standard lines
+        t = spec["card_head"]
+        sz = 84
+        fh = font(FONT_XB, sz)
+        while d.textlength(t, font=fh) > 960 and sz > 40:  # long sign-offs shrink to fit
+            sz -= 2
+            fh = font(FONT_XB, sz)
+        w = d.textlength(t, font=fh)
+        d.text(((1080 - w) / 2 + 3, 1478), t, font=fh, fill=(0, 0, 0))
+        d.text(((1080 - w) / 2, 1474), t, font=fh, fill=(255, 205, 90))
     W, H = L["W"], L["H"]
     if (W, H) == (1080, 1920):
         return card
@@ -190,16 +200,16 @@ def build(fmt):
     # audio: music + game sounds at the recorded events (+ extras)
     amix = []
     inputs += ["-i", spec["music"]]
-    fc.append(f"[{n}:a]atrim=start={spec.get('music_offset', 0)}:duration={total},asetpts=PTS-STARTPTS,"
+    fc.append(f"[{n}:a]aformat=channel_layouts=stereo,atrim=start={spec.get('music_offset', 0)}:duration={total},asetpts=PTS-STARTPTS,"
               f"loudnorm=I=-16:TP=-2:LRA=11,volume={spec.get('music_gain', 0.6)},afade=t=in:d=0.3,"
-              f"afade=t=out:st={total - 1.5}:d=1.5,aresample=44100[mus]")
+              f"afade=t=out:st={total - 1.5}:d=1.5" + (f",afade=t=out:st={spec['music_stop']}:d=0.06" if spec.get("music_stop") else "") + ",aresample=44100[mus]")
     amix.append("[mus]")
     n += 1
     ev = json.load(open(spec["frames"] + "/events.json"))["events"]
     tier = spec.get("crumble", "silver")
     sfx = []
     pk = 0
-    for e in ev:
+    for e in (ev if spec.get("game_sfx", True) else []):  # Dec 20, John: no piece or clear sounds
         t = e["frame"] / FPS - g0
         if t < 0 or t > dur_game:
             continue
@@ -213,7 +223,7 @@ def build(fmt):
     sfx += spec.get("extra_sfx", [])
     for k, s in enumerate(sfx):
         inputs += ["-i", SFX + s["file"]]
-        fc.append(f"[{n}:a]aresample=44100,volume={s.get('gain', 1.0)},adelay={int(s['t'] * 1000)}:all=1[s{k}]")
+        fc.append(f"[{n}:a]aresample=44100,aformat=channel_layouts=stereo,volume={s.get('gain', 1.0)},adelay={int(s['t'] * 1000)}:all=1[s{k}]")
         amix.append(f"[s{k}]")
         n += 1
     fc.append("".join(amix) + f"amix=inputs={len(amix)}:normalize=0,atrim=0:{total:.3f},alimiter=limit=0.89,aresample=44100[a]")
@@ -226,5 +236,5 @@ def build(fmt):
     print(out, f"{total:.2f}s")
 
 
-for fmt in spec.get("formats", ["916", "45"]):
+for fmt in spec.get("formats", ["916", "45"]) if not os.environ.get("ONLY_916") else ["916"]:
     build(fmt)

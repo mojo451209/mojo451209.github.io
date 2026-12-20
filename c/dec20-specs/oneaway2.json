@@ -1,0 +1,88 @@
+{
+ "name": "oneaway2",
+ "file": "a12-one-away-v2",
+ "title": "One away",
+ "frames": "/home/claude/daily-blocks/build/ad_clips/one_away",
+ "game_end": 13.9,
+ "music": "/home/claude/daily-blocks/assets/audio/classical/chopin_nocturne_c_sharp_minor_b49.ogg",
+ "music_offset": 0,
+ "music_gain": 0.7,
+ "crumble": "platinum",
+ "lines": [
+  {
+   "t": 1.7,
+   "who": "friend",
+   "text": "you're one away from radiant"
+  },
+  {
+   "t": 3.3,
+   "who": "me",
+   "text": "i know."
+  },
+  {
+   "t": 5.4,
+   "who": "friend",
+   "text": "...why would you put it there"
+  },
+  {
+   "t": 6.6,
+   "who": "friend",
+   "text": "bro you're boxing yourself in"
+  },
+  {
+   "t": 7.7,
+   "who": "me",
+   "text": "watch."
+  },
+  {
+   "t": 8.8,
+   "who": "friend",
+   "text": "NO. WAY."
+  },
+  {
+   "t": 10.4,
+   "who": "friend",
+   "text": "THE WHOLE BOARD CHANGED??"
+  },
+  {
+   "t": 11.5,
+   "who": "me",
+   "text": "radiant."
+  },
+  {
+   "t": 12.6,
+   "who": "friend",
+   "text": "dude you just unlocked the whole radiant set! those blocks are so sick!!"
+  }
+ ],
+ "extra_sfx": [
+  {
+   "t": 8.7,
+   "file": "tier_up_D.wav",
+   "gain": 1.0
+  },
+  {
+   "t": 9.2,
+   "file": "tier_accent_radiant.wav",
+   "gain": 1.0
+  },
+  {
+   "t": 9.6,
+   "file": "world_fanfare_D.wav",
+   "gain": 0.9
+  },
+  {
+   "t": 10.0,
+   "file": "firework_burst_1.wav",
+   "gain": 0.7
+  },
+  {
+   "t": 10.8,
+   "file": "firework_burst_2.wav",
+   "gain": 0.7
+  }
+ ],
+ "out": "/home/claude/ads/out",
+ "game_sfx": false,
+ "hold": 1.9
+}

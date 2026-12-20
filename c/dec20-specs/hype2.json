@@ -1,0 +1,24 @@
+{"name":"hype2","file":"a11-hype-friend-v2","title":"Hype friend v2",
+ "frames":"/home/claude/daily-blocks/build/ad_clips/hype_v2","game_start":0.8,"game_end":16.8,
+ "music":"/home/claude/ads/music/danse_macabre.mp3","music_offset":16.4,"music_gain":0.7,
+ "game_sfx":false,"card_head":"Go legendary.","out":"/home/claude/ads/out",
+ "lines":[
+  {"t":1.7,"who":"friend","text":"dude. you're SO close to legendary"},
+  {"t":3.2,"who":"me","text":"i know."},
+  {"t":4.6,"who":"friend","text":"that board is cooked, bro."},
+  {"t":6.0,"who":"friend","text":"where does that even go"},
+  {"t":7.8,"who":"me","text":"hold on."},
+  {"t":9.8,"who":"friend","text":"OHHH BRILLIANT. YES YES YES"},
+  {"t":11.2,"who":"friend","text":"GO GO GO GO"},
+  {"t":12.5,"who":"friend","text":"LEGENDARY!! YOU DID IT!!"},
+  {"t":14.0,"who":"me","text":"LET'S GOOO"},
+  {"t":15.2,"who":"friend","text":"LOOK AT THAT BACKGROUND"}
+ ],
+ "extra_sfx":[
+  {"t":12.33,"file":"tier_up_D.wav","gain":1.0},
+  {"t":12.86,"file":"tier_accent_legendary.wav","gain":1.0},
+  {"t":13.43,"file":"world_fanfare_D.wav","gain":0.9},
+  {"t":13.73,"file":"firework_burst_1.wav","gain":0.7},
+  {"t":14.43,"file":"firework_burst_2.wav","gain":0.7},
+  {"t":15.13,"file":"firework_burst_3.wav","gain":0.7}
+ ]}

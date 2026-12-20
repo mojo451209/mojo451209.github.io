@@ -1,0 +1,56 @@
+{
+ "name": "crib",
+ "file": "a17-my-crib",
+ "title": "Check out my crib",
+ "out": "/home/claude/ads/out",
+ "frames": "/home/claude/daily-blocks/build/ad_clips/crib_cut",
+ "game_start": 0,
+ "game_end": 17.0,
+ "game_sfx": false,
+ "music": "/home/claude/daily-blocks/assets/audio/classical/chopin_nocturne_op9_no2.ogg",
+ "music_offset": 0,
+ "music_gain": 0.7,
+ "card_head": "Make it yours.",
+ "lines": [
+  {
+   "t": 1.7,
+   "who": "friend",
+   "text": "ok give me the tour"
+  },
+  {
+   "t": 2.4,
+   "who": "me",
+   "text": "welcome to my crib."
+  },
+  {
+   "t": 4.0,
+   "who": "me",
+   "text": "these are my blocks. black and white. clean."
+  },
+  {
+   "t": 7.2,
+   "who": "me",
+   "text": "graphite board. jet black background."
+  },
+  {
+   "t": 9.2,
+   "who": "friend",
+   "text": "wait, is that a snow clear??"
+  },
+  {
+   "t": 10.4,
+   "who": "me",
+   "text": "snowburst. obviously."
+  },
+  {
+   "t": 11.8,
+   "who": "me",
+   "text": "and this... is where the magic happens."
+  },
+  {
+   "t": 15.4,
+   "who": "friend",
+   "text": "a BRILLIANT? in the crib??"
+  }
+ ]
+}
