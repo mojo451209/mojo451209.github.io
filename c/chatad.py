@@ -107,12 +107,12 @@ def chat_state(k, lines, L):  # noqa
 
 def tagline(L, words=("NO ADS.", "ONLY BLOCKS.", "FREE.")):
     W, H = L["W"], L["H"]
-    im = Image.new("RGBA", (W, H), (0, 0, 0, 160))
+    im = Image.new("RGBA", (W, H), (0, 0, 0, spec.get("tag_dim", 160)))
     d = ImageDraw.Draw(im)
     fs = 128 if H > 1500 else 112
     f = font(FONT_XB, fs)
     lh = int(fs * 1.15)
-    y = H // 2 - lh * 3 // 2
+    y = spec.get("tag_y", H // 2 - lh * 3 // 2)  # tag_dim / tag_y / tag_stroke: the TikTok cuts (Dec 21) open on live play
     if words != ("NO ADS.", "ONLY BLOCKS.", "FREE."):
         while fs > 60 and max(d.textlength(t, font=f) for t in words) > W - 80:
             fs -= 4
@@ -123,7 +123,8 @@ def tagline(L, words=("NO ADS.", "ONLY BLOCKS.", "FREE.")):
         x0, y0, x1, y1 = d.textbbox((0, 0), t, font=f)
         x = (W - (x1 - x0)) // 2 - x0
         d.text((x + 5, y + 6), t, font=f, fill=(0, 0, 0, 200))
-        d.text((x, y), t, font=f, fill=(255, 255, 255, 255))
+        sw = spec.get("tag_stroke", 0)
+        d.text((x, y), t, font=f, fill=(255, 255, 255, 255), stroke_width=sw, stroke_fill=(0, 0, 0, 255))
         y += lh
     return im
 
@@ -242,8 +243,8 @@ def build(fmt):
     for k, line in enumerate(lines):
         t0 = line["t"]
         t1 = lines[k + 1]["t"] if k + 1 < len(lines) else dur_game
-        inputs += ["-loop", "1", "-framerate", str(FPS), "-t", f"{t1 - t0 + 0.05:.3f}", "-i", f"{wk}/chat{k}.png"]
-        fc.append(f"[{n}:v]format=rgba,fade=t=in:st=0:d=0.12:alpha=1,setpts=PTS-STARTPTS+{t0}/TB[c{k}]")
+        inputs += ["-loop", "1", "-framerate", str(FPS), "-t", f"{t1 - t0 - 0.03:.3f}", "-i", f"{wk}/chat{k}.png"]
+        fc.append(f"[{n}:v]format=rgba,{'' if t0 == 0 else 'fade=t=in:st=0:d=0.12:alpha=1,'}setpts=PTS-STARTPTS+{t0}/TB[c{k}]")
         fc.append(f"[{last}][c{k}]overlay=0:0:eof_action=pass[l{k}]")
         last, n = f"l{k}", n + 1
     tag_end = spec.get("tag_end", 1.6)

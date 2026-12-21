@@ -1,0 +1,24 @@
+{
+ "name": "legend_tt",
+ "file": "a18b-legendary-setup-tiktok-v1",
+ "title": "Legendary setup, TikTok cut",
+ "out": "/home/claude/ads/out",
+ "frames": "/home/claude/daily-blocks/build/ad_clips/legend_tt",
+ "recorder": "AD_CLIP=replay AD_LINES=78,95 AD_FROM=97 AD_TO=103 AD_FRAMES=300 AD_CARRY=16 AD_SETTLE=20 AD_ITEMS=blocks_legendary,grid_mono,bg_mono,clear_platinum",
+ "formats": ["916"],
+ "game_start": 1.2333,
+ "game_end": 9.7,
+ "game_sfx": false,
+ "tag_dim": 0, "tag_y": 690, "tag_stroke": 9, "tag_end": 1.6,
+ "music": "/home/claude/daily-blocks/assets/audio/classical/chopin_nocturne_c_sharp_minor_b49.ogg",
+ "music_offset": 21.45,
+ "music_gain": 0.75,
+ "card_head": "Go legendary.",
+ "lines": [
+  {"t": 0, "who": "friend", "text": "wait, are those the LEGENDARY BLOCKS"},
+  {"t": 1.6, "who": "me", "text": "yeah man. just get top 10 in the world one day to get them"},
+  {"t": 3.8, "who": "friend", "text": "is that a lightning effect on them??"},
+  {"t": 5.3, "who": "me", "text": "yeah. live wire clears too."},
+  {"t": 6.9, "who": "friend", "text": "...time to grind."}
+ ]
+}
