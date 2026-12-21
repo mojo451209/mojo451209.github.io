@@ -32,7 +32,9 @@ a{color:inherit}
 (function () {
   var ua = navigator.userAgent || '';
   var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  document.documentElement.className += ios ? ' ios' : ' other';
+  /* Meta ad visitors (ct=meta...) get the browser button first on iPhone too (Dec 21, 2026). */
+  var fromMeta = /[?&]ct=meta(_|&|$)/.test(window.location.search);
+  document.documentElement.className += ios && !fromMeta ? ' ios' : ' other';
 })();
 </script>
 <script src="/assets/sb.js" defer></script>
