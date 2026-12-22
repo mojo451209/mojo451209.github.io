@@ -29,6 +29,15 @@
       if (h && h !== location.hostname) ref = h;
     }
   } catch (e) {}
+  /* DLES.gg links to /play?ref=dles.gg and drops our tag, so its visits count as ct=dles_gg. The tag
+     goes into the address too, because the browser game and the App Store button read it from there. */
+  if (!ct && (q.get('ref') === 'dles.gg' || ref === 'dles.gg')) {
+    ct = 'dles_gg';
+    try {
+      q.set('ct', ct);
+      history.replaceState(history.state, '', location.pathname + '?' + q + location.hash);
+    } catch (e) {}
+  }
   function send(events) {
     var body = JSON.stringify({ visit_id: vid, events: events });
     try {
@@ -54,5 +63,6 @@
     var href = a.getAttribute('href') || '';
     if (/apps\.apple\.com/.test(href)) window.dbTrackClick('app_store');
     else if (/(^|\/)play\/?($|\?)/.test(href)) window.dbTrackClick('play_web');
+    else if (/^https:\/\/dles\.gg\//.test(href)) window.dbTrackClick('other'); /* the footer badge, our only 'other' */
   }, true);
 })();
