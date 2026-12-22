@@ -32,10 +32,9 @@ a{color:inherit}
 (function () {
   var ua = navigator.userAgent || '';
   var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  /* Meta and Reddit ad visitors (ct=meta..., ct=reddit_ads) get the browser button first on iPhone
-     too (Dec 21, 2026). */
-  var fromAds = /[?&]ct=(meta|reddit_ads)(_|&|$)/.test(window.location.search);
-  document.documentElement.className += ios && !fromAds ? ' ios' : ' other';
+  /* App Store first on every iPhone, ad visitors included (John, Dec 21, 2026, 11:51 PM). Ad visitors
+     had the browser button first from 4 PM that day. */
+  document.documentElement.className += ios ? ' ios' : ' other';
 })();
 </script>
 <script src="/assets/sb.js" defer></script>

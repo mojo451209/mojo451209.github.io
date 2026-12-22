@@ -28,10 +28,18 @@
   .invite p { font-size: 1.1rem; max-width: 30rem; margin: 0 auto 20px; }
   .invite .get { display: inline-block; font-size: 1.25rem; font-weight: 800; padding: 16px 34px; border-radius: 999px; background: #5be08a; color: #0c0d0b; text-decoration: none; border: 0; cursor: pointer; }
   .invite .app { display: inline-block; font: inherit; font-size: 1.05rem; font-weight: 800; padding: 13px 28px; margin-top: 14px; border-radius: 999px; background: transparent; color: inherit; border: 2px solid currentColor; cursor: pointer; }
+  .ways { display: flex; flex-direction: column; align-items: center; }
+  /* App Store first on iPhones (John, Dec 21, 2026); everything else can't install it, so play first. */
+  .ios .way.store { order: -1; }
+  .ios .invite .app { background: #5be08a; color: #0c0d0b; border-color: #5be08a; font-size: 1.25rem; margin: 0 0 16px; }
+  .ios .invite .get { background: transparent; color: inherit; border: 2px solid currentColor; font-size: 1.05rem; padding: 13px 28px; }
   .invite .small { font-size: 0.95rem; opacity: 0.8; margin: 12px auto 0; }
   .invite .open { display: inline-block; margin-top: 10px; font-weight: 700; }
   .invite code { font-size: 1.3rem; letter-spacing: 3px; }
 </style>
+<script>
+if (/iPhone|iPad|iPod/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) document.documentElement.className += ' ios';
+</script>
 <script src="/assets/sb.js" data-ct="friend_invite" defer></script>
 </head>
 <body>
@@ -41,18 +49,19 @@
 <main><div class="wrap invite">
 <h1>You're invited</h1>
 <p>A friend wants to compare scores on Daily Blocks: one free block puzzle a day, the same for everyone. No ads. Only blocks.</p>
-<a class="get" id="play" href="/play/?ct=friend_invite">PLAY TODAY'S PUZZLE</a>
-<p class="small">Opens in your browser. Nothing to install.</p>
-<button class="app" id="get">GET THE IPHONE APP</button>
+<div class="ways">
+<div class="way web"><a class="get" id="play" href="/play/?ct=friend_invite">PLAY TODAY'S PUZZLE</a>
+<p class="small">Opens in your browser. Nothing to install.</p></div>
+<div class="way store"><button class="app" id="get">GET THE IPHONE APP</button></div>
+</div>
 <p class="small">The app lets you add your friend and see each other's scores. Once it's installed, tap their link again, or enter their code in Friends &rsaquo; ENTER A CODE.</p>
 <p class="small">Already have it? <a class="open" id="open" href="#">Open Daily Blocks</a></p>
 <p class="small" id="codeline"></p>
 </div></main>
 <script>
 // Friend links (Daily Blocks, DESIGN.md, Friends): with the game installed, playdailyblocks.com/f/CODE
-// opens the game straight away (Universal Links) and this page never shows. Without it, PLAY TODAY'S
-// PUZZLE opens the browser game (Dec 21, John's yes), and GET THE IPHONE APP copies the invite and
-// opens the App Store. Links are sent as /f/?c=CODE so this page
+// opens the game straight away (Universal Links) and this page never shows. Without it, GET THE
+// IPHONE APP copies the invite and opens the App Store, and PLAY TODAY'S PUZZLE opens the browser game. Links are sent as /f/?c=CODE so this page
 // answers 200 and Messages can build its preview from the og tags above (Dec 17).
 (function () {
   var m = /[?&]c=([2-9A-HJ-NP-Za-hj-np-z]{6})/.exec(location.search) || /\/f\/([2-9A-HJ-NP-Za-hj-np-z]{6})/.exec(location.pathname);

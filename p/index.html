@@ -6,14 +6,22 @@
 <meta name="robots" content="noindex">
 <title>Daily Blocks: Block Puzzle</title>
 <!-- Short link in the text that goes with a shared score card (the app, Dec 14; John: "I want to
-     track everything"). sb.js counts the visit as ct=share_card. Since Dec 21, 2026 (John's yes)
-     every device opens today's puzzle in the browser, tagged ct=share_card, so a friend can play the
-     same board seconds after tapping. Before that, iPhones and iPads went to the App Store. The App
-     Store link stays on this page and in the browser game. -->
+     track everything"). sb.js counts the visit as ct=share_card. iPhones and iPads go to the App
+     Store with ct=share_card, so installs count under that campaign in App Store Connect; anything
+     else (a computer, an Android phone) can't install the app, so it opens today's puzzle in the
+     browser, also tagged ct=share_card. -->
 <script src="/assets/sb.js" data-ct="share_card"></script>
 <link rel="canonical" href="https://playdailyblocks.com/">
-<script>location.replace('/play/?ct=share_card');</script>
-<noscript><meta http-equiv="refresh" content="0; url=/play/?ct=share_card"></noscript>
+<script>
+  (function () {
+    var store = 'https://apps.apple.com/app/apple-store/id6844117190?pt=129944815&ct=share_card&mt=8';
+    var web = '/play/?ct=share_card';
+    var ua = navigator.userAgent || '';
+    var apple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    location.replace(apple ? store : web);
+  })();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://apps.apple.com/app/apple-store/id6844117190?pt=129944815&amp;ct=share_card&amp;mt=8"></noscript>
 <style>
   body { margin: 0; padding: 64px 24px; background: #1d1a4a; color: #fff;
          font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; text-align: center; }
@@ -22,6 +30,6 @@
 </head>
 <body>
 <p>Opening Daily Blocks…</p>
-<p><a href="/play/?ct=share_card">Play today's puzzle in your browser</a> · <a href="https://apps.apple.com/app/apple-store/id6844117190?pt=129944815&amp;ct=share_card&amp;mt=8">Get the iPhone app</a></p>
+<p><a href="https://apps.apple.com/app/apple-store/id6844117190?pt=129944815&amp;ct=share_card&amp;mt=8">Get it on the App Store</a> · <a href="/play/?ct=share_card">Play in your browser</a></p>
 </body>
 </html>
