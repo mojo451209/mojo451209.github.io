@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sublime Games · Daily Blocks</title>
-<meta name="description" content="Daily Blocks: Block Puzzle. No ads. Only blocks. A new block puzzle every day, the same board for everyone. Free on iPhone.">
+<title>Daily Blocks: free daily block puzzle, no ads</title>
+<meta name="description" content="No ads. Only blocks. Free. A new block puzzle every day, with the same board and the same pieces for everyone. Play on iPhone or in your browser.">
 <meta name="apple-itunes-app" content="app-id=6844117190">
-<meta property="og:title" content="Daily Blocks: Block Puzzle">
+<meta property="og:title" content="Daily Blocks: free daily block puzzle, no ads">
 <meta property="og:image" content="assets/daily-blocks-icon.png">
-<meta property="og:description" content="No ads. Only blocks. A message from the developer, and a free download for iPhone.">
+<meta property="og:description" content="No ads. Only blocks. Free. Same board, same pieces for everyone, every day. How far can you get?">
 <link rel="icon" type="image/png" href="assets/daily-blocks-icon.png">
 <style>
 @font-face{font-family:Lilita;src:url(assets/fonts/lilita.woff2) format('woff2')}
@@ -32,27 +32,9 @@ a{color:inherit}
 (function () {
   var ua = navigator.userAgent || '';
   var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  /* App Store first on every iPhone (John, Dec 21, 2026, 11:51 PM), except in this test (John's yes,
-     Dec 22, 12:19 AM): iPhone visitors from paid ads (ct=meta..., ct=reddit_ads) are split 50/50, half
-     App Store first and half browser first. It ends by itself at midnight CT after Dec 24, back to App
-     Store first. The half is the ending of the visit id that sb.js sends (_appfirst or _webfirst), so
-     the ct tags stay the same and a reload in the same tab keeps the same half. */
-  var web = false;
-  try {
-    var ct = new URLSearchParams(window.location.search).get('ct') || '';
-    if (ios && /^(meta|reddit_ads)(_|$)/.test(ct) && Date.now() < Date.UTC(2026, 11, 25, 6)) {
-      var id = sessionStorage.getItem('db_visit');
-      if (!id) {
-        var a = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
-        id = '';
-        for (var i = 0; i < 16; i++) id += a.charAt(Math.floor(Math.random() * a.length));
-        id += Math.random() < 0.5 ? '_webfirst' : '_appfirst';
-        sessionStorage.setItem('db_visit', id);
-      }
-      web = /_webfirst$/.test(id);
-    }
-  } catch (e) {}
-  document.documentElement.className += ios && !web ? ' ios' : ' other';
+  /* App Store first on every iPhone (John, Dec 21, 2026). The 50/50 test on iPhone visitors from ads ran
+     Dec 22 to 24 and is over. */
+  document.documentElement.className += ios ? ' ios' : ' other';
 })();
 </script>
 <script src="/assets/sb.js" defer></script>
@@ -60,67 +42,126 @@ a{color:inherit}
 <body>
 
 <style>
-.top{padding:44px 0 6px;text-align:center}
-.top h1{font-size:clamp(40px,8vw,60px);color:var(--warm);text-shadow:0 .06em 0 var(--navy)}
-.top h1 b{font-weight:400;color:#fff}
-.blocks{display:flex;justify-content:center;gap:7px;margin:18px 0 0}
-.blocks i{width:16px;height:16px;border-radius:4px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+/* First screen (John's pick, Dec 23, 2026: "The climb"). Real game footage. On a phone the four boards share
+   one spot and take turns; from 760px up they stand side by side. */
+.hero{padding:14px 20px 26px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.hero h1{line-height:0}
+.hero h1 img{width:150px;height:auto}
+.tag{margin:4px 0 0;font-size:18px;font-weight:900;line-height:1.3}
+.dare{margin:4px 0 26px;font-size:clamp(30px,9.2vw,36px);line-height:1.05;color:var(--warm);text-shadow:0 .08em 0 var(--navy)}
+.climb{--b:min(292px,75vw,44vh);--b:min(292px,75vw,44svh);display:grid;justify-content:center;width:100%}
+.step{grid-area:1/1;position:relative;margin:0;width:var(--b);opacity:0;z-index:0}
+.step.was{opacity:1;z-index:1}
+.step.on{opacity:1;z-index:2;transition:opacity .4s linear}
+.step video{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:16px;background:#0B0E2A;box-shadow:0 14px 34px rgba(2,4,24,.5)}
+.step figcaption{position:absolute;top:-15px;left:50%;transform:translateX(-50%);padding:2px 16px;border-radius:999px;border:2px solid;font-size:15px;font-weight:900;line-height:1.5;white-space:nowrap}
+.step b{font-weight:900}.step b i{font-style:normal}
+.wood figcaption{background:#8A4B1C;border-color:#E39A55}
+.silver figcaption{background:#46506F;border-color:#DDE4F5}
+.diamond figcaption{background:#0B5C6B;border-color:#6FE3F2}
+.legendary figcaption{background:#3A2600;border-color:#FFC93D;color:#FFE08A}
+.same{margin:12px 0 14px;font-size:clamp(13px,3.7vw,16px);font-weight:800;line-height:1.35;color:var(--soft)}
+@media (min-width:760px){
+  .hero{padding:24px 24px 40px}
+  .hero h1 img{width:206px}
+  .tag{font-size:24px;margin-top:6px}
+  .dare{font-size:clamp(44px,5vw,68px);margin-bottom:14px}
+  .climb{--b:min(340px,23vw,max(210px,calc(100vh - 446px)));display:flex;align-items:flex-end;gap:clamp(14px,2vw,28px)}
+  .step,.step.on,.step.was{opacity:1;transition:none}
+  .wood{width:calc(var(--b)*.63)}.silver{width:calc(var(--b)*.735)}.diamond{width:calc(var(--b)*.86)}
+  .legendary video{box-shadow:0 0 60px rgba(255,201,61,.35)}
+  .step figcaption{position:static;transform:none;padding:0;margin-top:10px;background:none;border:0;font-size:16px;font-weight:800;line-height:1.3;color:var(--soft)}
+  .step b{display:block;font-family:Lilita,sans-serif;font-weight:400;font-size:24px}.step b i{display:none}
+  .wood b{color:#F0A868}.silver b{color:#fff}.diamond b{color:#7FE9F7}.legendary b{color:var(--gold)}
+  .same{font-size:18px;margin:16px 0 18px}
+}
+/* Buttons. iPhone and iPad: the App Store button, then a quiet link to the browser version. */
+.cta{display:flex;flex-direction:column;align-items:center;width:100%}
+.get,.play{display:flex;align-items:center;justify-content:center;text-decoration:none;font-weight:900;white-space:nowrap}
+.ios .get,.other .play{height:60px;color:#fff;border-radius:999px;background:linear-gradient(#72E894,#34C262);text-shadow:0 2px 0 rgba(10,70,35,.55);box-shadow:0 6px 0 #1F8A47;font-size:20px}
+.ios .get:hover,.other .play:hover{filter:brightness(1.05)}
+.ios .get:active,.other .play:active{transform:translateY(3px);box-shadow:0 3px 0 #1F8A47}
+.ios .get{width:min(100%,350px)}
+.ios .play{height:44px;margin-top:10px;font-size:15px;font-weight:800;color:var(--soft);text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-underline-offset:3px}
+.ios .o,.other .i{display:none}
+/* Everything else can't install it, so the browser version leads. */
+.other .play{order:1;padding:0 34px}
+.other .get{order:2;height:56px;padding:0 26px;font-size:18px;color:#fff;border-radius:999px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.55);box-shadow:0 5px 0 rgba(4,6,30,.55)}
+.other .get:hover{background:rgba(255,255,255,.18)}
+.other .get:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(4,6,30,.55)}
+.other .cta{gap:18px}
+@media (min-width:760px){.other .cta{flex-direction:row;justify-content:center;gap:16px}.other .get{height:60px}}
 </style>
-<header class="top"><div class="col">
-  <h1>Sublime <b>Games</b></h1>
-  <div class="blocks" aria-hidden="true"><i style="background:#FF5B4F"></i><i style="background:#FF9A2E"></i><i style="background:#FFD23F"></i><i style="background:#6FD957"></i><i style="background:#2FD3D0"></i><i style="background:#3D8BFF"></i></div>
-</div></header>
-
-<style>
-.dl{padding:18px 0 14px;text-align:center}
-.lock{display:inline-flex;align-items:center;gap:14px;text-align:left}
-.lock img{width:72px;height:72px;border-radius:16px;box-shadow:0 8px 22px rgba(2,4,24,.5);flex:none}
-.name{font-size:clamp(24px,5vw,30px);text-shadow:0 .06em 0 var(--navy)}
-.name .d{color:var(--warm)}
-.tag{font-size:clamp(36px,8vw,54px);margin:22px 0 22px;text-shadow:0 .06em 0 var(--navy)}
-.get{display:inline-flex;align-items:center;gap:12px;background:linear-gradient(#72E894,#34C262);color:#fff;text-shadow:0 2px 0 rgba(10,70,35,.55);text-decoration:none;font-weight:900;font-size:19px;padding:16px 28px;border-radius:999px;min-height:56px;box-shadow:0 6px 0 #1F8A47;white-space:nowrap}
-.get:hover{filter:brightness(1.05)}
-.get:active{transform:translateY(3px);box-shadow:0 3px 0 #1F8A47}
-.get svg{filter:drop-shadow(0 2px 0 rgba(10,70,35,.55))}
-.get svg{width:22px;height:22px;flex:none}
-.fine{color:var(--soft);font-size:15px;margin:16px 0 0}
-@media (max-width:420px){.get{font-size:16px;padding:14px 20px;gap:10px}.get svg{width:20px;height:20px}}
-.play{display:inline-flex;align-items:center;gap:10px;margin-top:18px;color:#fff;text-decoration:none;font-weight:900;font-size:18px;padding:14px 26px;border-radius:999px;min-height:52px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.55);box-shadow:0 5px 0 rgba(4,6,30,.55)}
-.play:hover{background:rgba(255,255,255,.18)}
-.play:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(4,6,30,.55)}
-.play svg{width:20px;height:20px;flex:none}
-.cta{display:flex;flex-direction:column;align-items:center}
-.play .short{display:none}
-/* iPhone and iPad: App Store button, the fine print, then a quiet link to the browser version. */
-.ios .get{font-size:21px;padding:19px 34px;min-height:64px;width:min(100%,380px);justify-content:center}
-.ios .fine{order:2}
-.ios .play{order:3;margin-top:10px;min-height:44px;padding:8px 12px;font-size:15px;font-weight:800;color:var(--soft);background:none;border:0;box-shadow:none;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-underline-offset:3px}
-.ios .play:hover{background:none}
-.ios .play svg,.ios .play .long{display:none}
-.ios .play .short{display:inline}
-/* Everything else: the browser version leads, the App Store button follows. */
-.other .play{order:1;margin-top:0;font-size:19px;padding:16px 28px;min-height:56px;border:0;background:linear-gradient(#72E894,#34C262);text-shadow:0 2px 0 rgba(10,70,35,.55);box-shadow:0 6px 0 #1F8A47,0 14px 26px rgba(2,4,24,.4)}
-.other .play:hover{background:linear-gradient(#72E894,#34C262);filter:brightness(1.05)}
-.other .get{order:2;margin-top:18px;font-size:17px;padding:13px 24px;min-height:52px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.55);box-shadow:0 5px 0 rgba(4,6,30,.55);text-shadow:none}
-.other .get svg{filter:none}
-.other .fine{order:3}
-@media (max-width:420px){.ios .get{font-size:19px;padding:17px 22px}}
-</style>
-<section class="dl" id="download"><div class="col">
-  <div class="lock">
-    <img src="assets/daily-blocks-icon.png" alt="Daily Blocks app icon">
-    <h2 class="name"><span style="white-space:nowrap"><span class="d">Daily</span> <span style="color:#FF5B4F">B</span><span style="color:#FF9A2E">l</span><span style="color:#FFD23F">o</span><span style="color:#6FD957">c</span><span style="color:#2FD3D0">k</span><span style="color:#3D8BFF">s</span>:</span> <span style="white-space:nowrap">Block Puzzle</span></h2>
+<header class="hero" id="download">
+  <h1><img src="assets/home/wordmark.webp" alt="Daily Blocks" width="640" height="274"></h1>
+  <p class="tag">No ads. Only blocks. Free.</p>
+  <p class="dare lilita">How far can you get?</p>
+  <div class="climb">
+    <figure class="step wood on">
+      <video muted loop playsinline preload="none" width="600" height="600" poster="assets/home/wood.jpg" src="assets/home/wood.mp4" aria-label="A real run on the Wood board"></video>
+      <figcaption><b>Wood<i>:</i></b> <span>you start here</span></figcaption>
+    </figure>
+    <figure class="step silver">
+      <video muted loop playsinline preload="none" width="600" height="600" poster="assets/home/silver.jpg" src="assets/home/silver.mp4" aria-label="A real run on the Silver board"></video>
+      <figcaption><b>Silver<i>:</i></b> <span>top 70% today</span></figcaption>
+    </figure>
+    <figure class="step diamond">
+      <video muted loop playsinline preload="none" width="600" height="600" poster="assets/home/diamond.jpg" src="assets/home/diamond.mp4" aria-label="A real run on the Diamond board"></video>
+      <figcaption><b>Diamond<i>:</i></b> <span>top 250 today</span></figcaption>
+    </figure>
+    <figure class="step legendary">
+      <video muted loop playsinline preload="none" width="600" height="600" poster="assets/home/legendary.jpg" src="assets/home/legendary.mp4" aria-label="A real run on the Legendary board"></video>
+      <figcaption><b>Legendary<i>:</i></b> <span>top 10 today</span></figcaption>
+    </figure>
   </div>
-  <p class="tag lilita">No ads. Only blocks.</p>
+  <p class="same">Same board, same pieces for everyone, every day.</p>
   <div class="cta">
-  <a class="get" href="https://apps.apple.com/app/apple-store/id6844117190?pt=129944815&amp;ct=site&amp;mt=8"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 0 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1zM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2z"/></svg>Get it free on the App Store</a>
-  <a class="play" href="play/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z"/></svg><span class="long">Play today's puzzle in your browser</span><span class="short">or try today's puzzle in your browser</span></a>
-  <p class="fine">Free on iPhone. The app adds the live leaderboard, friends, stats and cosmetics you can buy that stay yours, and it keeps the ranked cosmetics you unlock. Everyone gets 2 leaderboard attempts a day; subscribe in the app for unlimited daily attempts.</p>
+    <a class="get" href="https://apps.apple.com/app/apple-store/id6844117190?pt=129944815&amp;ct=site&amp;mt=8"><span class="i">Get it free on the App Store</span><span class="o">Get it on the App Store</span></a>
+    <a class="play" href="play/"><span class="i">or try today's puzzle in your browser</span><span class="o">Play today's puzzle</span></a>
   </div>
-</div></section>
+</header>
+<script>
+/* Runs the four boards. Phone: one at a time, 3.5 s each, loading only the next one ahead. Wider: all four play.
+   Where video can't start by itself (Low Power Mode) the still first frames show instead. With Reduce Motion on,
+   nothing moves. */
+(function () {
+  var steps = [].slice.call(document.querySelectorAll('.step'));
+  var wide = window.matchMedia('(min-width:760px)'), calm = window.matchMedia('(prefers-reduced-motion:reduce)');
+  var at = 0, timer = 0, seen = true;
+  function vid(i) { return steps[i % steps.length].querySelector('video'); }
+  function go(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  function next() {
+    var old = steps[at];
+    at = (at + 1) % steps.length;
+    var v = vid(at);
+    old.className = old.className.replace(' on', ' was');
+    steps[at].className += ' on';
+    try { v.currentTime = 0; } catch (e) {}
+    go(v);
+    vid(at + 1).preload = 'auto';
+    setTimeout(function () { old.className = old.className.replace(' was', ''); if (!wide.matches) old.querySelector('video').pause(); }, 450);
+  }
+  function run() {
+    clearInterval(timer);
+    var on = seen && !document.hidden && !calm.matches;
+    steps.forEach(function (s, i) {
+      var v = s.querySelector('video');
+      if (on && (wide.matches || i === at)) go(v); else v.pause();
+    });
+    if (on && !wide.matches) { vid(at + 1).preload = 'auto'; timer = setInterval(next, 3500); }
+  }
+  [wide, calm].forEach(function (m) { if (m.addEventListener) m.addEventListener('change', run); });
+  document.addEventListener('visibilitychange', run);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) {
+    var now = e[e.length - 1].isIntersecting; if (now !== seen) { seen = now; run(); }
+  }).observe(document.querySelector('.climb'));
+  run();
+})();
+</script>
 
 <style>
 .letter{padding:30px 0 10px}
+.fine{max-width:600px;margin:26px auto 0;padding:0 22px;color:var(--soft);font-size:15px;text-align:center}
 .paper{background:rgba(255,255,255,.07);border-radius:26px;padding:34px 32px 30px;box-shadow:0 18px 44px rgba(2,4,24,.35)}
 .paper h2{font-size:clamp(26px,5vw,32px);margin-bottom:14px}
 .paper p{margin:0 0 16px;color:var(--soft)}
@@ -143,7 +184,9 @@ a{color:inherit}
     <p>I hope you enjoy playing my games half as much as I enjoyed creating them. If you could take a moment to <a href="https://apps.apple.com/app/id6844117190?action=write-review">leave a review on the App Store</a>, it would mean a lot to me. Past that, if you have any feedback, I'd love to hear it personally. My email for this project is <a href="mailto:sublimegames.support@gmail.com">sublimegames.support@gmail.com</a>.</p>
     <p class="sign">John Moore<span>Sublime Games</span></p>
   </article>
-</div></main>
+</div>
+  <p class="fine">Free on iPhone. The app adds the live leaderboard, friends, stats and cosmetics you can buy that stay yours, and it keeps the ranked cosmetics you unlock. Everyone gets 2 leaderboard attempts a day; subscribe in the app for unlimited daily attempts.</p>
+</main>
 
 <style>
 footer{padding:20px 0 44px;color:var(--soft);font-size:15px;text-align:center}
