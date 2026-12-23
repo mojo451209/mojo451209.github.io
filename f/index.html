@@ -33,6 +33,9 @@
   .ios .way.store { order: -1; }
   .ios .invite .app { background: #5be08a; color: #0c0d0b; border-color: #5be08a; font-size: 1.25rem; margin: 0 0 16px; }
   .ios .invite .get { background: transparent; color: inherit; border: 2px solid currentColor; font-size: 1.05rem; padding: 13px 28px; }
+  .invite .add { display: none; font: inherit; font-size: 1.05rem; font-weight: 800; padding: 13px 28px; margin: 0 0 6px; border-radius: 999px; color: inherit; border: 2px solid currentColor; text-decoration: none; }
+  .ios.code .invite .add { display: inline-block; }
+  .ios.code .invite .openline { display: none; }
   .invite .small { font-size: 0.95rem; opacity: 0.8; margin: 12px auto 0; }
   .invite .open { display: inline-block; margin-top: 10px; font-weight: 700; }
   .invite code { font-size: 1.3rem; letter-spacing: 3px; }
@@ -52,16 +55,20 @@ if (/iPhone|iPad|iPod/.test(navigator.userAgent || '') || (navigator.platform ==
 <div class="ways">
 <div class="way web"><a class="get" id="play" href="/play/?ct=friend_invite">PLAY TODAY'S PUZZLE</a>
 <p class="small">Opens in your browser. Nothing to install.</p></div>
-<div class="way store"><button class="app" id="get">GET THE IPHONE APP</button></div>
+<div class="way store"><button class="app" id="get">GET THE IPHONE APP</button>
+<a class="add" id="add" href="#">GOT THE APP? ADD YOUR FRIEND</a></div>
 </div>
 <p class="small">The app lets you add your friend and see each other's scores. Once it's installed, tap their link again, or enter their code in Friends &rsaquo; ENTER A CODE.</p>
-<p class="small">Already have it? <a class="open" id="open" href="#">Open Daily Blocks</a></p>
+<p class="small openline">Already have it? <a class="open" id="open" href="#">Open Daily Blocks</a></p>
 <p class="small" id="codeline"></p>
 </div></main>
 <script>
 // Friend links (Daily Blocks, DESIGN.md, Friends): with the game installed, playdailyblocks.com/f/CODE
-// opens the game straight away (Universal Links) and this page never shows. Without it, GET THE
-// IPHONE APP copies the invite and opens the App Store, and PLAY TODAY'S PUZZLE opens the browser game. Links are sent as /f/?c=CODE so this page
+// opens the game straight away (Universal Links) and this page never shows. Without it, an iPhone goes
+// straight to the App Store (John, Dec 23: "directs to app store if they dont"), once per visit, so
+// coming back here shows the page: GOT THE APP? ADD YOUR FRIEND opens the game with the code. GET THE
+// IPHONE APP copies the invite and opens the App Store again. Anything else can't install the app, so
+// it stays here with PLAY TODAY'S PUZZLE first (the browser game). Links are sent as /f/?c=CODE so this page
 // answers 200 and Messages can build its preview from the og tags above (Dec 17).
 (function () {
   var m = /[?&]c=([2-9A-HJ-NP-Za-hj-np-z]{6})/.exec(location.search) || /\/f\/([2-9A-HJ-NP-Za-hj-np-z]{6})/.exec(location.pathname);
@@ -70,6 +77,8 @@ if (/iPhone|iPad|iPod/.test(navigator.userAgent || '') || (navigator.platform ==
   var store = "https://apps.apple.com/app/apple-store/id6844117190?pt=129944815&ct=friend_invite&mt=8";
   if (code) document.getElementById("codeline").innerHTML = "Friend code: <code>" + code + "</code>";
   document.getElementById("open").href = code ? "dailyblocks://f/" + code : "dailyblocks://";
+  document.getElementById("add").href = document.getElementById("open").href;
+  if (code) document.documentElement.className += " code";
   document.getElementById("get").addEventListener("click", function () {
     var go = function () { if (window.dbTrackClick) window.dbTrackClick('app_store'); location.href = store; };
     if (link && navigator.clipboard && navigator.clipboard.writeText) {
@@ -78,6 +87,18 @@ if (/iPhone|iPad|iPod/.test(navigator.userAgent || '') || (navigator.platform ==
       go();
     }
   });
+  // After sb.js (deferred) has counted the visit. No storage means no way to tell a return visit, so
+  // the page stays put rather than bouncing someone to the App Store every time.
+  if (/(^| )ios( |$)/.test(document.documentElement.className)) {
+    window.addEventListener("load", function () {
+      try {
+        if (sessionStorage.getItem("db_store_sent")) return;
+        sessionStorage.setItem("db_store_sent", "1");
+      } catch (e) { return; }
+      // A moment after load: a jump during load would drop this page from the back button.
+      setTimeout(function () { location.href = store; }, 60);
+    });
+  }
 })();
 </script>
 </body>
