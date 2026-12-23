@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1238">
 <title>Daily Blocks: free daily block puzzle, no ads</title>
 <meta name="description" content="No ads. Only blocks. Free. A new block puzzle every day, with the same board and the same pieces for everyone. Play on iPhone or in your browser.">
 <meta name="apple-itunes-app" content="app-id=6844117190">
@@ -17,8 +18,9 @@
 @font-face{font-family:Nunito;font-weight:900;src:url(assets/fonts/nunito-900.woff2) format('woff2')}
 :root{color-scheme:dark;--ink:#FFFFFF;--soft:#D3D7F5;--warm:#FFB86B;--gold:#FFC93D;--navy:#141A4D}
 *{box-sizing:border-box;min-width:0}
-html{background:#2A2C7A}
-body{margin:0;min-height:100vh;background:linear-gradient(175deg,#0B1238 0%,#16205A 40%,#2A2C7A 100%);color:var(--ink);font:700 18px/1.65 Nunito,system-ui,sans-serif;overflow-x:clip}
+/* Safari colors the strip behind the iPhone clock from these, so they match the top of the page. */
+html{background:#0B1238}
+body{margin:0;min-height:100vh;background:#0B1238 linear-gradient(175deg,#0B1238 0%,#16205A 40%,#2A2C7A 100%);color:var(--ink);font:700 18px/1.65 Nunito,system-ui,sans-serif;overflow-x:clip}
 h1,h2,.lilita{font-family:Lilita,'Arial Rounded MT Bold',sans-serif;font-weight:400;line-height:1.05;margin:0}
 a{color:inherit}
 .col{max-width:680px;margin:0 auto;padding:0 22px}
