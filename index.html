@@ -36,13 +36,13 @@ a{color:inherit}
   var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   /* App Store first on every iPhone (John, Dec 21, 2026, 11:51 PM), except in this test (John's yes,
      Dec 22, 12:19 AM): iPhone visitors from paid ads (ct=meta..., ct=reddit_ads) are split 50/50, half
-     App Store first and half browser first. It ends by itself at midnight CT after Dec 24, back to App
-     Store first. The half is the ending of the visit id that sb.js sends (_appfirst or _webfirst), so
+     App Store first and half browser first. It ends by itself at midnight CT after Jan 3 (moved from
+     Dec 24; John's yes, Dec 24, 2:11 PM), back to App Store first. The half is the ending of the visit id that sb.js sends (_appfirst or _webfirst), so
      the ct tags stay the same and a reload in the same tab keeps the same half. */
   var web = false;
   try {
     var ct = new URLSearchParams(window.location.search).get('ct') || '';
-    if (ios && /^(meta|reddit_ads)(_|$)/.test(ct) && Date.now() < Date.UTC(2026, 11, 25, 6)) {
+    if (ios && /^(meta|reddit_ads)(_|$)/.test(ct) && Date.now() < Date.UTC(2027, 0, 4, 6)) {
       var id = sessionStorage.getItem('db_visit');
       if (!id) {
         var a = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
