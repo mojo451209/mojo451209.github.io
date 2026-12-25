@@ -32,8 +32,11 @@ Paths are inside `c/`. Older cuts sit beside these files. Names follow "Ad namin
 | A21 Rage bait | v4 | dec22/DB_A21v4_rage-bait_9x16.mp4 | dec24/DB_A21v4_rage-bait_4x5.mp4 |
 | J1 With the Dev, Ep. 1 | v8 | dec22/DB_J1v8_with-the-dev-ep1_9x16.mp4 | wide (16x9): dec22/DB_J1w1_with-the-dev-ep1-full_16x9.mp4 |
 | J2 With the Dev, Endless | v2 | dec23/DB_J2v2_with-the-dev-endless_9x16.mp4 | none |
+| J3 How the game makes money (YouTube Short, 42 s) | v2 | dec24/DB_J3v2_how-it-makes-money_9x16.mp4 | none |
+| J4 Locker tour (YouTube Short, 49 s) | v1 | dec24/DB_J4v1_locker-tour_9x16.mp4 | none |
 
 ## Notes
-- Everything in `dec24/` is a rebuild made Dec 24 from the original scripts, footage and music (`dec24-specs/`), because the first files were only ever sent in a chat.
+- J3 and J4 are new cuts from John's Dec 24 recording, not posted yet (hub item c-marketing-youtube-no-ads-video). J3 v2 adds "So far, almost nobody has." after his last line; v1 was only sent in a chat.
+- Everything else in `dec24/` is a rebuild made Dec 24 from the original scripts, footage and music (`dec24-specs/`), because the first files were only ever sent in a chat.
 - "not saved": the 4x5 cuts of A10 to A20 used in the Dec 21 Meta test were uploaded to Meta but never saved here.
 - League meme v5 to v10 were drafts replaced by v11 before running, and were never saved.
