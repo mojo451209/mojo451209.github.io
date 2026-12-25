@@ -9,17 +9,17 @@
 <meta name="theme-color" content="#0c0d0b">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Daily Blocks">
-<meta property="og:title" content="Add me on Daily Blocks">
+<meta property="og:title" content="Play me on Daily Blocks">
 <meta property="og:description" content="Tap to play the same board as me today. Free in your browser or on iPhone, no ads.">
 <meta property="og:url" content="https://playdailyblocks.com/f/">
-<meta property="og:image" content="https://playdailyblocks.com/assets/invite-card.png">
+<meta property="og:image" content="https://playdailyblocks.com/assets/play-card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Add me on Daily Blocks: one free block puzzle a day, the same for everyone">
+<meta property="og:image:alt" content="Daily Blocks: Can you beat me? No Ads. Only Blocks. Free.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Add me on Daily Blocks">
+<meta name="twitter:title" content="Play me on Daily Blocks">
 <meta name="twitter:description" content="Tap to play the same board as me today. Free in your browser or on iPhone, no ads.">
-<meta name="twitter:image" content="https://playdailyblocks.com/assets/invite-card.png">
+<meta name="twitter:image" content="https://playdailyblocks.com/assets/play-card.jpg">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="stylesheet" href="/assets/site.css">
 <style>
@@ -39,13 +39,19 @@
   .invite .small { font-size: 0.95rem; opacity: 0.8; margin: 12px auto 0; }
   .invite .open { display: inline-block; margin-top: 10px; font-weight: 700; }
   .invite code { font-size: 1.3rem; letter-spacing: 3px; }
+  .leaving { display: none; }
+  .going body > :not(.leaving) { visibility: hidden; }
+  .going .leaving { display: block; position: fixed; inset: 0; padding: 38vh 24px 0; text-align: center; font-size: 1.2rem; font-weight: 700; }
 </style>
 <script>
 if (/iPhone|iPad|iPod/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) document.documentElement.className += ' ios';
+// On its way to the App Store (an iPhone's first look at this page): say so instead of flashing the page.
+try { if (/(^| )ios( |$)/.test(document.documentElement.className) && !sessionStorage.getItem('db_store_sent')) document.documentElement.className += ' going'; } catch (e) {}
 </script>
 <script src="/assets/sb.js" data-ct="friend_invite" defer></script>
 </head>
 <body>
+<p class="leaving">Opening the App Store&hellip;</p>
 <header class="site"><div class="wrap">
 <a class="brand" href="/"><img src="/assets/lime.png" alt="">Sublime Games</a>
 </div></header>
@@ -96,7 +102,11 @@ if (/iPhone|iPad|iPod/.test(navigator.userAgent || '') || (navigator.platform ==
         sessionStorage.setItem("db_store_sent", "1");
       } catch (e) { return; }
       // A moment after load: a jump during load would drop this page from the back button.
-      setTimeout(function () { location.href = store; }, 60);
+      // The page itself shows a moment later, for anyone who comes back to it.
+      setTimeout(function () {
+        location.href = store;
+        setTimeout(function () { document.documentElement.className = document.documentElement.className.replace(' going', ''); }, 1500);
+      }, 60);
     });
   }
 })();
