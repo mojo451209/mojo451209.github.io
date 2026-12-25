@@ -1,0 +1,519 @@
+1
+00:00:00,320 --> 00:00:05,759
+That was quoted to me: $350,000
+
+2
+00:00:05,759 --> 00:00:08,480
+for six months of developmental work.
+
+3
+00:00:08,480 --> 00:00:12,880
+But I don't think that the conversation is simply:
+
+4
+00:00:12,880 --> 00:00:16,050
+if you created it with AI, it equals bad.
+
+5
+00:00:16,539 --> 00:00:17,900
+Hey guys.
+
+6
+00:00:17,900 --> 00:00:20,859
+Today I wanted to talk a little bit about
+
+7
+00:00:20,859 --> 00:00:22,859
+AI-assisted development.
+
+8
+00:00:22,859 --> 00:00:24,539
+I think this is a really
+
+9
+00:00:24,539 --> 00:00:26,780
+hot button issue at the moment.
+
+10
+00:00:26,780 --> 00:00:29,260
+A lot of people have a lot of feelings about this,
+
+11
+00:00:29,260 --> 00:00:32,210
+completely understandably so.
+
+12
+00:00:32,459 --> 00:00:34,540
+I think AI being such a nascent
+
+13
+00:00:34,540 --> 00:00:36,930
+technology right now is
+
+14
+00:00:37,099 --> 00:00:39,180
+just really challenging to all of us
+
+15
+00:00:39,180 --> 00:00:41,500
+from just an existential standpoint.
+
+16
+00:00:41,500 --> 00:00:43,659
+There's a lot that it can accomplish,
+
+17
+00:00:43,659 --> 00:00:46,280
+especially with the right harnesses.
+
+18
+00:00:46,280 --> 00:00:48,540
+And inevitably, there's a lot
+
+19
+00:00:48,540 --> 00:00:51,890
+of skill sets right now that feel
+
+20
+00:00:51,980 --> 00:00:54,299
+very uncomfortable to be in.
+
+21
+00:00:54,299 --> 00:00:56,850
+I fully recognize that
+
+22
+00:00:57,420 --> 00:00:59,260
+being a developer falls into
+
+23
+00:00:59,260 --> 00:01:00,620
+that category.
+
+24
+00:01:00,620 --> 00:01:01,899
+I have a few things
+
+25
+00:01:01,899 --> 00:01:04,890
+that I'd like to broadly discuss.
+
+26
+00:01:04,890 --> 00:01:07,209
+So first and foremost,
+
+27
+00:01:07,209 --> 00:01:08,649
+I come from a tech background.
+
+28
+00:01:08,649 --> 00:01:10,629
+I work in tech.
+
+29
+00:01:10,629 --> 00:01:16,480
+If you are a developer actively working at
+
+30
+00:01:17,109 --> 00:01:19,429
+a cutting-edge tech company,
+
+31
+00:01:19,429 --> 00:01:22,590
+you are using AI in your development process.
+
+32
+00:01:22,590 --> 00:01:23,709
+But this is actually the space
+
+33
+00:01:23,709 --> 00:01:26,659
+that I work in tech: AI adoption.
+
+34
+00:01:26,829 --> 00:01:28,989
+So I find it to be a really interesting
+
+35
+00:01:28,989 --> 00:01:30,509
+conversation because I think
+
+36
+00:01:30,509 --> 00:01:33,620
+that right now the overall
+
+37
+00:01:34,189 --> 00:01:36,429
+majority of the opinions that,
+
+38
+00:01:36,429 --> 00:01:38,590
+at least, that I hear about
+
+39
+00:01:38,590 --> 00:01:41,069
+AI in coding, specifically as it relates
+
+40
+00:01:41,069 --> 00:01:44,269
+to things that fall into the category of art
+
+41
+00:01:44,269 --> 00:01:47,709
+and games, is that AI in coding is bad.
+
+42
+00:01:47,709 --> 00:01:48,590
+You shouldn't do it.
+
+43
+00:01:48,590 --> 00:01:50,739
+It takes away jobs.
+
+44
+00:01:51,250 --> 00:01:54,929
+You know, people kind of just think of xQc
+
+45
+00:01:54,929 --> 00:01:57,409
+and doing his thing and you know, being like,
+
+46
+00:01:57,409 --> 00:01:58,929
+do the GitHub thing, do the GitHub thing,
+
+47
+00:01:58,929 --> 00:02:01,000
+I don't know what that is, but do that too.
+
+48
+00:02:01,329 --> 00:02:02,129
+It's a meme, right?
+
+49
+00:02:02,129 --> 00:02:04,929
+Like it's funny to watch and what you
+
+50
+00:02:04,929 --> 00:02:07,709
+can quickly see: just because you give
+
+51
+00:02:07,709 --> 00:02:10,509
+somebody a pen does not make them a writer.
+
+52
+00:02:10,509 --> 00:02:13,069
+I think that's a through line here
+
+53
+00:02:13,069 --> 00:02:16,189
+for all things related to AI development
+
+54
+00:02:16,189 --> 00:02:18,569
+and effective use of AI.
+
+55
+00:02:18,569 --> 00:02:20,249
+Which brings me to my second point,
+
+56
+00:02:20,249 --> 00:02:24,429
+which I think is largely not discussed.
+
+57
+00:02:24,429 --> 00:02:27,229
+Previously it was either prohibitively
+
+58
+00:02:27,229 --> 00:02:30,179
+expensive, whether that's
+
+59
+00:02:30,429 --> 00:02:33,299
+time to actually learn the skill set
+
+60
+00:02:33,389 --> 00:02:35,629
+of a very specific platform
+
+61
+00:02:35,629 --> 00:02:36,989
+and understanding how to build
+
+62
+00:02:36,989 --> 00:02:38,669
+that one app that you want to build
+
+63
+00:02:38,669 --> 00:02:40,929
+and using that as a test ground,
+
+64
+00:02:40,929 --> 00:02:44,289
+or through just the monetary lens
+
+65
+00:02:44,289 --> 00:02:45,809
+of how you're financing
+
+66
+00:02:45,809 --> 00:02:47,969
+that and how you're approaching an app
+
+67
+00:02:47,969 --> 00:02:50,999
+dev studio to create an app for you.
+
+68
+00:02:51,249 --> 00:02:53,169
+That was the traditional pathway before
+
+69
+00:02:53,169 --> 00:02:54,529
+for a lot of people.
+
+70
+00:02:54,529 --> 00:02:55,729
+So if I wanted to create a game
+
+71
+00:02:55,729 --> 00:02:57,489
+like Daily Blocks before,
+
+72
+00:02:57,489 --> 00:03:00,929
+which I did and I did put together
+
+73
+00:03:00,929 --> 00:03:03,489
+all of my resources to actually get a pitch
+
+74
+00:03:03,489 --> 00:03:04,529
+from different app development
+
+75
+00:03:04,529 --> 00:03:06,529
+companies for Daily Blocks.
+
+76
+00:03:06,529 --> 00:03:08,049
+It was actually only the Endless version
+
+77
+00:03:08,049 --> 00:03:09,409
+at the time that I was getting a pitch for.
+
+78
+00:03:09,409 --> 00:03:11,729
+It was a boiled-down version of it.
+
+79
+00:03:11,729 --> 00:03:13,649
+So no leaderboard, no friends list,
+
+80
+00:03:13,649 --> 00:03:15,729
+just a block game that you could
+
+81
+00:03:15,729 --> 00:03:18,999
+open up and play Endless on.
+
+82
+00:03:19,029 --> 00:03:24,389
+That was quoted to me: $350,000
+
+83
+00:03:24,389 --> 00:03:26,949
+for six months of developmental work.
+
+84
+00:03:26,949 --> 00:03:28,709
+No hypercare past that.
+
+85
+00:03:28,709 --> 00:03:31,189
+No access to the dev studio unless
+
+86
+00:03:31,189 --> 00:03:32,629
+I wanted to pay them more money.
+
+87
+00:03:32,629 --> 00:03:34,549
+I would have then had to contract third-party
+
+88
+00:03:34,549 --> 00:03:37,349
+developers to likely make any changes.
+
+89
+00:03:37,349 --> 00:03:39,189
+The studio would have, of course,
+
+90
+00:03:39,189 --> 00:03:43,829
+been making 99% of the design calls.
+
+91
+00:03:43,829 --> 00:03:44,869
+So I wouldn't have even been
+
+92
+00:03:44,869 --> 00:03:46,869
+involved in the process.
+
+93
+00:03:46,869 --> 00:03:50,069
+Because I used agentic coding
+
+94
+00:03:50,069 --> 00:03:52,469
+and leaned into that as my primary means
+
+95
+00:03:52,469 --> 00:03:54,309
+of developing the application,
+
+96
+00:03:54,309 --> 00:03:58,009
+I've been involved in 100% of the decisions.
+
+97
+00:03:58,009 --> 00:04:00,649
+You could look at any other game.
+
+98
+00:04:00,649 --> 00:04:02,889
+You could fire up Claude Code yourself right now
+
+99
+00:04:02,889 --> 00:04:04,809
+and say, hey, go make me a copy
+
+100
+00:04:04,809 --> 00:04:07,689
+of Daily Blocks or another similar game.
+
+101
+00:04:07,689 --> 00:04:09,129
+And you'll end up with something
+
+102
+00:04:09,129 --> 00:04:11,289
+that kind of looks like it.
+
+103
+00:04:11,289 --> 00:04:13,610
+It's whenever you get into the details
+
+104
+00:04:13,610 --> 00:04:14,889
+that you start to be able
+
+105
+00:04:14,889 --> 00:04:15,850
+to see all the holes.
+
+106
+00:04:15,850 --> 00:04:17,050
+And I think that's why a lot
+
+107
+00:04:17,050 --> 00:04:19,449
+of people will so broadly label so much
+
+108
+00:04:19,449 --> 00:04:21,930
+as slop is the second that you start
+
+109
+00:04:21,930 --> 00:04:24,970
+to dig into the details, it crumbles, which
+
+110
+00:04:24,970 --> 00:04:26,250
+is absolutely true.
+
+111
+00:04:26,250 --> 00:04:30,329
+If you just say create something like that for me,
+
+112
+00:04:30,329 --> 00:04:32,569
+then you're going to get very simply a replica
+
+113
+00:04:32,569 --> 00:04:36,389
+that doesn't have the feel, doesn't have the soul
+
+114
+00:04:36,389 --> 00:04:38,389
+of a person actually working with it
+
+115
+00:04:38,389 --> 00:04:40,790
+and having design direction behind it.
+
+116
+00:04:40,790 --> 00:04:42,389
+You can let AI go.
+
+117
+00:04:42,389 --> 00:04:44,790
+You can absolutely uninhibit it to be able
+
+118
+00:04:44,790 --> 00:04:48,150
+to create something that technically looks good,
+
+119
+00:04:48,150 --> 00:04:50,389
+but will very quickly fall short
+
+120
+00:04:50,389 --> 00:04:51,910
+whenever it's measured against anything
+
+121
+00:04:51,910 --> 00:04:54,730
+that has had somebody in the loop.
+
+122
+00:04:54,730 --> 00:04:58,270
+So this human in the loop, I think, is
+
+123
+00:04:58,270 --> 00:05:00,750
+going to continue to be
+
+124
+00:05:00,750 --> 00:05:03,470
+a very big product of at least things
+
+125
+00:05:03,470 --> 00:05:04,430
+in this creative space,
+
+126
+00:05:04,430 --> 00:05:07,400
+and I think really larger design decisions.
+
+127
+00:05:07,400 --> 00:05:11,960
+But I don't think that the conversation is simply:
+
+128
+00:05:11,960 --> 00:05:16,029
+if you created it with AI, it equals bad.
+
+129
+00:05:16,360 --> 00:05:17,079
+Happy to hear anybody
+
+130
+00:05:17,079 --> 00:05:21,050
+else's thoughts about it.
