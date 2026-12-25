@@ -1,4 +1,4 @@
-# Newest cut of every ad (Dec 24, 2026)
+# Newest cut of every ad (Dec 25, 2026)
 
 Paths are inside `c/`. Older cuts sit beside these files. Names follow "Ad naming convention (Dec 20)".
 
@@ -7,7 +7,8 @@ Paths are inside `c/`. Older cuts sit beside these files. Names follow "Ad namin
 | A01 League meme (winning on Meta) | v1 | video1-league-meme-real.mp4 | video1-league-meme-feed-real.mp4 |
 | A01 League meme, first TikTok cut | v4 | video1-league-meme-v4.mp4 | video1-league-meme-feed-v4.mp4 |
 | A01 League meme, French film cut (ran on Reddit) | v11 | none | dec24/DB_A01v11_league-meme_4x5.mp4 |
-| A01b League meme, "his run" (newest League ad, not live) | v1 | dec24/DB_A01bv1_league-meme-he_9x16.mp4 | dec24/DB_A01bv1_league-meme-he_4x5.mp4 |
+| A01 League meme, "her run" with the logo and a "+ Web" end card (newest League ad; John, Dec 25: the line is "she") | v12 | dec25/DB_A01v12_league-meme_9x16.mp4 | dec25/DB_A01v12_league-meme_4x5.mp4 |
+| A01b League meme, "his run" (don't use for new ads: Claude's line change, John wants "she") | v1 | dec24/DB_A01bv1_league-meme-he_9x16.mp4 | dec24/DB_A01bv1_league-meme-he_4x5.mp4 |
 | A02 Blatant | v1 | video2-blatant-real.mp4 | video2-blatant-feed-real.mp4 |
 | A03 Vibe | v1 | video3-vibe-real.mp4 | video3-vibe-feed-real.mp4 |
 | A04 Bach to back | v1 | video4-bach-onlyblocks.mp4 | video4-bach-feed-onlyblocks.mp4 |
