@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>You're invited to Daily Blocks</title>
+<meta name="description" content="No ads. Only blocks. Free. Join your group on today's board and see each other's scores.">
+<meta name="theme-color" content="#0D1240">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Daily Blocks">
+<meta property="og:title" content="Can you climb to the top?">
+<meta property="og:description" content="Join us on today's board. No ads. Only blocks. Free.">
+<meta property="og:url" content="https://playdailyblocks.com/g/">
+<meta property="og:image" content="https://playdailyblocks.com/assets/group-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Daily Blocks: Can you climb to the top? No Ads. Only Blocks. Free.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Can you climb to the top?">
+<meta name="twitter:description" content="Join us on today's board. No ads. Only blocks. Free.">
+<meta name="twitter:image" content="https://playdailyblocks.com/assets/group-card.jpg">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<style>
+@font-face{font-family:Lilita;src:url(/assets/fonts/lilita.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Nunito;font-weight:800;src:url(/assets/fonts/nunito-800.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Nunito;font-weight:900;src:url(/assets/fonts/nunito-900.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#0D1240;color:#fff;font:800 16px/1.35 Nunito,system-ui,sans-serif;-webkit-text-size-adjust:100%;overflow:hidden}
+/* The page is one screen: the top and the button stay put, and the board between them scrolls
+   (John, Dec 26: "make sure you can scroll on that first board that you get into"). */
+.page{height:100vh;height:100dvh;display:flex;flex-direction:column;max-width:460px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 18px calc(14px + env(safe-area-inset-bottom));text-align:center}
+.sky{position:fixed;inset:0;z-index:-1;background:radial-gradient(120% 60% at 50% 100%,#8A4A58 0,#5A376A 32%,#26266A 62%,#0D1240 100%)}
+.top{flex:none}
+.top img{width:128px;height:auto;display:block;margin:0 auto}
+.from{font-weight:900;font-size:14px;letter-spacing:.08em;color:#B9C0EE;margin-top:10px;overflow-wrap:anywhere}
+h1{font:400 clamp(28px,8.4vw,38px)/1.03 Lilita,sans-serif;text-shadow:0 3px 0 #0B0E2A;margin:4px 0 12px}
+.board{flex:0 1 auto;touch-action:pan-y;min-height:132px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;list-style:none;padding:2px;border-radius:16px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.4) transparent}
+.board.more{-webkit-mask-image:linear-gradient(#000 calc(100% - 34px),transparent);mask-image:linear-gradient(#000 calc(100% - 34px),transparent)}
+.board:focus-visible{outline:3px solid #FFD54A}
+.board li{display:flex;align-items:center;gap:10px;height:56px;margin-bottom:7px;padding:0 14px 0 10px;border-radius:15px;background:#2B2F63;text-align:left;font-size:18px}
+.board li:last-child{margin-bottom:0}
+.board img{width:42px;height:42px;flex:none}
+.board .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.board b{font:400 25px Lilita,sans-serif}
+.board .none{opacity:.72}.board .none b{font:800 14px Nunito,sans-serif}
+.board .none img{visibility:hidden}
+.you{flex:none;margin-top:9px;min-height:50px;padding:0 14px;display:flex;align-items:center;justify-content:center;border-radius:15px;border:2.5px dashed #FFD54A;background:rgba(255,213,74,.1);color:#FFE38A;font-size:17px;line-height:1.25;text-wrap:balance}
+.go{flex:none;margin-top:auto;padding-top:14px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:62px;border:0;border-radius:20px;background:linear-gradient(#72E894,#34C262);box-shadow:0 6px 0 #1F8A47;color:#fff;font:400 25px Lilita,sans-serif;text-shadow:0 2px 0 rgba(10,70,35,.6);text-decoration:none;cursor:pointer}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #1F8A47}
+.btn:focus-visible,.alt:focus-visible{outline:3px solid #FFD54A;outline-offset:3px}
+.alt{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:#fff;font-weight:900;text-underline-offset:3px}
+.what{color:#C9CEF2;font-size:15px;margin-top:16px;text-wrap:balance}
+.tag{font-weight:900;margin-top:6px}
+[hidden]{display:none!important}
+@media (max-height:640px){.top img{width:98px}.from{margin-top:5px}h1{font-size:26px;margin-bottom:8px}h1 br{display:none}.what{margin-top:12px;font-size:14px}.you{min-height:44px}.btn{min-height:56px}}
+</style>
+<script src="/assets/sb.js" data-ct="group_invite" defer></script>
+</head>
+<body>
+<div class="sky"></div>
+<main class="page">
+<div class="top">
+<img src="/assets/home/wordmark.webp" alt="Daily Blocks" width="640" height="274">
+<p class="from" id="from">YOU'RE INVITED</p>
+<h1>Can you climb<br> to the top?</h1>
+</div>
+<ul class="board" id="board" tabindex="0" aria-label="Today's scores in this group" hidden></ul>
+<p class="you" id="you">You: not on the board yet</p>
+<div class="go">
+<a class="btn" id="main" href="/play/?ct=group_invite">JOIN AND PLAY</a>
+<a class="alt" id="alt" href="#" hidden></a>
+<p class="what" id="what">You'll all be friends on Daily Blocks and see each other's scores.</p>
+<p class="tag">No ads. Only blocks. Free.</p>
+</div>
+</main>
+<script>
+// A group's link (Daily Blocks, DESIGN.md, Friends; John, Dec 26): /g/?c=CODE. Everyone who joins through it
+// is friends with everyone else who did. This page shows who's in and today's scores, then:
+//   iPhone, iPad: GET THE APP, to the App Store. Nothing carries an invite through an install, so the page
+//     says to tap the link again, and on the way back the button opens the app with the code.
+//   Android and computers: JOIN AND PLAY, in the browser game. Once the game is on Google Play, put its
+//     link in GOOGLE_PLAY and Android phones get GET THE APP too, with the browser as the second choice.
+// With the app installed, an iPhone opens it straight from the link (apple-app-site-association, /g/*).
+(function () {
+  var GOOGLE_PLAY = '';
+  var STORE = 'https://apps.apple.com/app/apple-store/id6844117190?pt=129944815&ct=group_invite&mt=8';
+  var API = 'https://ordawguztxzdskfigwlf.supabase.co/rest/v1/rpc/group_invite_preview';
+  // The browser game's own public key: it can only do what a signed-out visitor may.
+  var KEY = 'sb_publishable_btJAQqTSKDtozEcW7M4www_gLR2EMln';
+  var SHIELDS = ['wood', 'bronze', 'silver', 'gold', 'platinum', 'diamond', 'radiant', 'legendary'];
+  var $ = function (id) { return document.getElementById(id); };
+  var ua = navigator.userAgent || '';
+  var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var android = /Android/.test(ua);
+  var m = /[?&]c=([2-9A-HJ-NP-Za-hj-np-z]{8})(?![0-9A-Za-z])/.exec(location.search);
+  var code = m ? m[1].toUpperCase() : '';
+  var play = '/play/?ct=group_invite' + (code ? '&g=' + code : '');
+  var store = ios ? STORE : (android && GOOGLE_PLAY ? GOOGLE_PLAY : '');
+  var dead = false;
+  var joinText = "You'll all be friends on Daily Blocks and see each other's scores.";
+
+  function seen() { try { return sessionStorage.getItem('db_group_store') === '1'; } catch (e) { return false; } }
+  function buttons() {
+    var main = $('main'), alt = $('alt');
+    if (dead) {
+      // Nothing to join: the page still gets them to today's puzzle.
+      main.textContent = store ? 'GET THE APP' : "PLAY TODAY'S PUZZLE";
+      main.href = store || play;
+      alt.hidden = true;
+      $('what').textContent = "You can still play today's puzzle.";
+      return;
+    }
+    if (!store) { main.href = play; return; }
+    if (seen() && code) {
+      main.textContent = 'OPEN THE APP AND JOIN';
+      main.href = 'dailyblocks://g/' + code;
+      alt.textContent = 'Get the app';
+      alt.href = store;
+      alt.hidden = false;
+      $('what').textContent = joinText;
+      return;
+    }
+    main.textContent = 'GET THE APP';
+    main.href = store;
+    $('what').textContent = 'Then tap this link again to join. ' + joinText;
+    if (!ios) { alt.textContent = 'or play in your browser'; alt.href = play; alt.hidden = false; }
+  }
+  function toStore() {
+    try { sessionStorage.setItem('db_group_store', '1'); } catch (e) {}
+    // ENTER A CODE in the app can paste it, for anyone who can't find the message again.
+    if (code && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText('https://playdailyblocks.com/g/?c=' + code).catch(function () {});
+    }
+    setTimeout(buttons, 1200);
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a') : null;
+    if (a && store && a.href === store) toStore();
+  });
+  window.addEventListener('pageshow', buttons);
+  buttons();
+
+  function row(p) {
+    var li = document.createElement('li'), img = document.createElement('img'), n = document.createElement('span'), b = document.createElement('b');
+    var played = typeof p.today_pieces === 'number';
+    img.alt = '';
+    if (played) img.src = '/assets/shields/' + (SHIELDS[p.today_division] || 'wood') + '.webp';
+    n.className = 'n';
+    n.textContent = p.nickname || 'New friend';
+    b.textContent = played ? p.today_pieces : 'No run yet';
+    if (!played) li.className = 'none';
+    li.style.background = played ? ['#54402f', '#4B3350', '#474A78', '#5a4a3a', '#21405F', '#1d4a66', '#4d3b6b', '#4a3a1c'][p.today_division] || '' : '';
+    li.append(img, n, b);
+    return li;
+  }
+  function fade() {
+    var b = $('board');
+    b.classList.toggle('more', b.scrollHeight - b.scrollTop - b.clientHeight > 6);
+  }
+  function show(d) {
+    if (d.owner) $('from').textContent = String(d.owner).toUpperCase() + ' INVITED YOU';
+    var b = $('board');
+    b.replaceChildren.apply(b, (d.people || []).map(row));
+    b.hidden = !b.children.length;
+    b.addEventListener('scroll', fade, { passive: true });
+    window.addEventListener('resize', fade);
+    fade();
+    if (d.full) stop('This invite is full. Ask for a new one.');
+  }
+  function stop(why) {
+    $('you').textContent = why;
+    dead = true;
+    code = '';
+    play = '/play/?ct=group_invite';
+    buttons();
+  }
+  if (!code) { stop("This link is missing its code. Ask for it again."); return; }
+  fetch(API, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_code: code }) })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (!d) return;
+      if (d.ok) show(d); else stop("This invite isn't there anymore. Ask for a new one.");
+    })
+    .catch(function () {});
+})();
+</script>
+</body>
+</html>
