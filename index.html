@@ -127,7 +127,11 @@ a{color:inherit}
     </figure>
     <figure class="step diamond">
       <video muted loop playsinline preload="none" width="600" height="600" poster="assets/home/diamond.jpg" src="assets/home/diamond.mp4" aria-label="A real run on the Diamond board"></video>
-      <figcaption><b>Diamond<i>:</i></b> <span>top 250 today</span></figcaption>
+      <figcaption><b>Diamond<i>:</i></b> <span id="diamond-line">top 500 today</span></figcaption>
+      <script>
+      /* Until Day 26 opens (Dec 30, 2026, midnight Central) today's Diamond is still the top 250. Does nothing after that; safe to remove. */
+      if (Date.now() < Date.UTC(2026, 11, 30, 6)) document.getElementById('diamond-line').textContent = 'top 250 today';
+      </script>
     </figure>
     <figure class="step legendary">
       <video muted loop playsinline preload="none" width="600" height="600" poster="assets/home/legendary.jpg" src="assets/home/legendary.mp4" aria-label="A real run on the Legendary board"></video>
