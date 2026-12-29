@@ -52,10 +52,13 @@ h1{font:400 clamp(28px,8.4vw,38px)/1.03 Lilita,sans-serif;text-shadow:0 3px 0 #0
 .btn:active{transform:translateY(3px);box-shadow:0 3px 0 #1F8A47}
 .btn:focus-visible,.alt:focus-visible{outline:3px solid #FFD54A;outline-offset:3px}
 .alt{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:#fff;font-weight:900;text-underline-offset:3px}
+.alts{display:flex;flex-wrap:wrap;justify-content:center;column-gap:26px}
 .what{color:#C9CEF2;font-size:15px;margin-top:16px;text-wrap:balance}
 .tag{font-weight:900;margin-top:6px}
 [hidden]{display:none!important}
 @media (max-height:640px){.top img{width:98px}.from{margin-top:5px}h1{font-size:26px;margin-bottom:8px}h1 br{display:none}.what{margin-top:12px;font-size:14px}.you{min-height:44px}.btn{min-height:56px}}
+/* The shortest phones (an iPhone SE in Safari): the page scrolls, so every button can be reached. */
+@media (max-height:560px){html,body{height:auto}body{overflow:auto}.page{height:auto;min-height:100vh;min-height:100dvh}.board{max-height:132px}}
 </style>
 <script src="/assets/sb.js" data-ct="group_invite" defer></script>
 </head>
@@ -71,7 +74,7 @@ h1{font:400 clamp(28px,8.4vw,38px)/1.03 Lilita,sans-serif;text-shadow:0 3px 0 #0
 <p class="you" id="you">You: not on the board yet</p>
 <div class="go">
 <a class="btn" id="main" href="/play/?ct=group_invite">JOIN AND PLAY</a>
-<a class="alt" id="alt" href="#" hidden></a>
+<div class="alts"><a class="alt" id="alt" href="#" hidden></a><a class="alt" id="web" href="/play/?ct=group_invite" hidden>or play in your browser</a></div>
 <p class="what" id="what">You'll all be friends on Daily Blocks and see each other's scores.</p>
 <p class="tag">No ads. Only blocks. Free.</p>
 </div>
@@ -80,8 +83,9 @@ h1{font:400 clamp(28px,8.4vw,38px)/1.03 Lilita,sans-serif;text-shadow:0 3px 0 #0
 // A group's link (Daily Blocks, DESIGN.md, Friends; John, Dec 26): /g/?c=CODE. Everyone who joins through it
 // is friends with everyone else who did. This page shows who's in and today's scores, then:
 //   iPhone, iPad: GET THE APP, to the App Store. Nothing carries an invite through an install, so the page
-//     says to tap the link again, and on the way back the button opens the app with the code.
-//   Android and computers: JOIN AND PLAY, in the browser game. Once the game is on Google Play, put its
+//     says to tap the link again, and on the way back the button opens the app with the code. The browser
+//     game is the second choice (John, Dec 29): the app needs iOS 17, and older iPhones can't have it.
+//   Android and computers: JOIN AND PLAY, in the browser game, which opens on a free account and joins. Once the game is on Google Play, put its
 //     link in GOOGLE_PLAY and Android phones get GET THE APP too, with the browser as the second choice.
 // With the app installed, an iPhone opens it straight from the link (apple-app-site-association, /g/*).
 (function () {
@@ -104,7 +108,9 @@ h1{font:400 clamp(28px,8.4vw,38px)/1.03 Lilita,sans-serif;text-shadow:0 3px 0 #0
 
   function seen() { try { return sessionStorage.getItem('db_group_store') === '1'; } catch (e) { return false; } }
   function buttons() {
-    var main = $('main'), alt = $('alt');
+    var main = $('main'), alt = $('alt'), web = $('web');
+    web.href = play;
+    web.hidden = !store;
     if (dead) {
       // Nothing to join: the page still gets them to today's puzzle.
       main.textContent = store ? 'GET THE APP' : "PLAY TODAY'S PUZZLE";
@@ -125,8 +131,8 @@ h1{font:400 clamp(28px,8.4vw,38px)/1.03 Lilita,sans-serif;text-shadow:0 3px 0 #0
     }
     main.textContent = 'GET THE APP';
     main.href = store;
-    $('what').textContent = 'Then tap this link again to join. ' + joinText;
-    if (!ios) { alt.textContent = 'or play in your browser'; alt.href = play; alt.hidden = false; }
+    $('what').textContent = 'Once you have the app, tap this link again to join. ' + joinText;
+    alt.hidden = true;
   }
   function toStore() {
     try { sessionStorage.setItem('db_group_store', '1'); } catch (e) {}
@@ -182,7 +188,9 @@ h1{font:400 clamp(28px,8.4vw,38px)/1.03 Lilita,sans-serif;text-shadow:0 3px 0 #0
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (d) {
       if (!d) return;
-      if (d.ok) show(d); else stop("This invite isn't there anymore. Ask for a new one.");
+      if (d.ok) show(d);
+      // busy: too many tries, or invites are off for now. The link may be fine, so the page stays as it is.
+      else if (!d.busy) stop(/run out/.test(d.error || '') ? 'This invite has run out. Ask for a new one.' : "This invite isn't there anymore. Ask for a new one.");
     })
     .catch(function () {});
 })();
