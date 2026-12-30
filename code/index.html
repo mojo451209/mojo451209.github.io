@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Your Daily Blocks code</title>
+<meta name="theme-color" content="#0B1238">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<style>
+  @font-face { font-family: Fredoka; src: url(/assets/fredoka.ttf) format("truetype"); font-weight: 300 700; font-display: swap; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; background: #0B1238; color: #fff; font-family: Fredoka, "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif; text-align: center; }
+  main { width: 100%; max-width: 420px; background: #16205A; border-radius: 20px; padding: 32px 24px; }
+  h1 { margin: 0 0 8px; font-size: 26px; font-weight: 700; }
+  p { margin: 0; font-size: 18px; line-height: 1.45; color: #C3CBEB; }
+  .digits { margin: 20px 0; font-size: 46px; line-height: 1.1; font-weight: 700; letter-spacing: 6px; padding-left: 6px; color: #FFC93D; -webkit-user-select: all; user-select: all; }
+  button { display: block; width: 100%; min-height: 56px; margin: 0; padding: 14px 20px; border: 0; border-radius: 999px; background: #5BE08A; color: #0B1238; font: inherit; font-size: 20px; font-weight: 700; cursor: pointer; }
+  button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .hide { display: none; }
+</style>
+</head>
+<body>
+<main>
+<h1 id="title" aria-live="polite">Your sign-in code</h1>
+<p id="say">Copy it, then paste it into the game.</p>
+<div class="digits hide" id="digits"></div>
+<button class="hide" id="copy" type="button">COPY MY CODE</button>
+<noscript><p>Go back to the email and type the 6 digits into the game.</p></noscript>
+</main>
+<script>
+// The copy button of the sign-in email (John, Dec 29, 2026: "the code when it sends to gemail should have a
+// quick copy button"). An email can't run code, so its button opens this page with the code after the #.
+// Browsers never send that part to a server, and this page loads no analytics (sb.js), so the code stays on
+// the player's own device; it also leaves the address bar and the history at once. Only 6 digits are ever
+// shown, so nobody can put words of their own on this page with a link.
+// The code is copied as the page opens where the browser allows that; everywhere else it takes one tap.
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var m = /^#(\d{6})$/.exec(location.hash);
+  if (!m) {
+    $("title").textContent = "No code here";
+    $("say").textContent = "Open the newest email from Daily Blocks and press its button again.";
+    return;
+  }
+  var code = m[1];
+  try { history.replaceState(null, "", location.pathname); } catch (e) {}
+  $("digits").textContent = code;
+  $("digits").className = "digits";
+  $("copy").className = "";
+  var copied = function () {
+    $("title").textContent = "Code copied";
+    $("say").textContent = "Go back to the game and paste it in.";
+    $("copy").textContent = "COPY AGAIN";
+  };
+  // Browsers without the newer clipboard (some apps' own browsers): select the digits and copy those.
+  var oldWay = function () {
+    var ok = false;
+    try {
+      var r = document.createRange(), s = getSelection();
+      r.selectNodeContents($("digits"));
+      s.removeAllRanges();
+      s.addRange(r);
+      ok = document.execCommand("copy");
+      if (ok) s.removeAllRanges();
+    } catch (e) {}
+    if (ok) return copied();
+    $("title").textContent = "Your sign-in code";
+    $("say").textContent = "This browser won't copy it. Type these 6 digits into the game.";
+  };
+  var copy = function (tapped) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(copied, function () { if (tapped) oldWay(); });
+    } else if (tapped) oldWay();
+  };
+  $("copy").addEventListener("click", function () { copy(true); });
+  copy(false);
+})();
+</script>
+</body>
+</html>
