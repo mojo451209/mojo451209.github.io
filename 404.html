@@ -13,6 +13,9 @@
 (function () {
   var m = /^\/f\/([2-9A-HJ-NP-Za-hj-np-z]{6})\/?$/.exec(location.pathname);
   if (m) location.replace("/f/?c=" + m[1].toUpperCase());
+  // And a group's: playdailyblocks.com/g/CODE.
+  var g = /^\/g\/([2-9A-HJ-NP-Za-hj-np-z]{8})\/?$/.exec(location.pathname);
+  if (g) location.replace("/g/?c=" + g[1].toUpperCase());
 })();
 </script>
 </head>
