@@ -32,8 +32,8 @@ body {
  * background held still, the wordmark and "One puzzle a day"), laid out exactly as the game lays out
  * its own: a 720x1560 column on wide windows (WebApp.fit_window), the whole window otherwise, the
  * picture drawn to cover it. Three blocks pulse under the wordmark after 0.35 s, as on the phone, with
- * the download percent under them. When the game says it's ready (Boot, as its own loading screen
- * starts to fade) this one fades to black over the same 0.28 s, and the studio intro starts on black.
+ * how far along the whole start is under them (the download, then the game's own setting up). When the
+ * game says it's ready (Boot, as its own loading screen starts to fade) this one fades to black over the same 0.28 s, and the studio intro starts on black.
  * The picture is embedded (tools/web_splash.py writes it from splash.png), so it shows with the page.
  */
 #status {
@@ -125,9 +125,9 @@ body {
 }
 		</style>
 		<script src="/assets/sb.js" defer></script>
-		<link id="-gd-engine-icon" rel="icon" type="image/png" href="db-332ddac.icon.png" />
-<link rel="apple-touch-icon" href="db-332ddac.apple-touch-icon.png"/>
-<link rel="manifest" href="db-332ddac.manifest.json">
+		<link id="-gd-engine-icon" rel="icon" type="image/png" href="db-9294e2e.icon.png" />
+<link rel="apple-touch-icon" href="db-9294e2e.apple-touch-icon.png"/>
+<link rel="manifest" href="db-9294e2e.manifest.json">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -254,9 +254,9 @@ html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
 }());
 		</script>
 
-		<script src="db-332ddac.js"></script>
+		<script src="db-9294e2e.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"db-332ddac","experimentalVK":false,"fileSizes":{"db-332ddac.pck":6435092,"db-332ddac.wasm":24784595},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"db-332ddac.service.worker.js"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"db-9294e2e","experimentalVK":false,"fileSizes":{"db-9294e2e.pck":6658704,"db-9294e2e.wasm":24784595},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"db-9294e2e.service.worker.js"};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -348,22 +348,37 @@ const engine = new Engine(GODOT_CONFIG);
 		}
 	} else {
 		setStatusMode('progress');
-		let shownPct = -1;
+		// One percent for the whole wait, and 100% only when there's a game to show (John, Dec 28: "the
+		// loading progress on web gets to 100% way before it's actually 100%"). The download is the first
+		// DOWNLOAD_PCT of it. The rest is the game setting up, which it reports one step at a time
+		// (WebApp.loading_progress); it lets the page draw between steps. The number never goes back.
+		const DOWNLOAD_PCT = 60;
+		const START_PCT = 68;                        // the engine is up and the game's first step begins
+		let shownPct = 0;
+		function showPct(words, pct) {
+			pct = Math.max(shownPct, Math.min(99, Math.round(pct)));
+			shownPct = pct;
+			if (initializing) {
+				statusText.textContent = words + ' ' + pct + '%';
+			}
+		}
+		window.__dbReady = () => {
+			if (initializing) {
+				statusText.textContent = 'Ready 100%';
+			}
+			setStatusMode('hidden');
+		};
+		window.__dbProgress = (done) => showPct('Setting up the board…', START_PCT + (100 - START_PCT) * done);
 		engine.startGame({
 			'onProgress': function (current, total) {
-				if (current > 0 && total > 0 && initializing) {
-					const pct = Math.max(1, Math.min(100, Math.round((current / total) * 100)));
-					if (pct !== shownPct) {
-						shownPct = pct;
-						statusText.textContent = 'Loading today\'s puzzle… ' + pct + '%';
-					}
+				if (current > 0 && total > 0) {
+					showPct('Loading today\'s puzzle…', Math.max(1, Math.min(1, current / total) * DOWNLOAD_PCT));
 				}
 			},
 		}).then(() => {
-			// Downloaded: the game warms up its effects behind this screen (the blocks keep pulsing:
-			// a CSS animation, so it runs even while the page is busy). It stays until the game says.
-			statusText.textContent = 'Setting up the board…';
-			window.__dbReady = () => setStatusMode('hidden');
+			// The engine is running: the game warms up its effects behind this screen, one a frame (the
+			// blocks keep pulsing between them). It stays until the game says.
+			showPct('Setting up the board…', START_PCT);
 			setTimeout(() => setStatusMode('hidden'), 30000);
 		}, displayFailureNotice);
 	}
