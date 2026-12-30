@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>You're invited to Daily Blocks</title>
-<meta name="description" content="No ads. Only blocks. Free. Join your group on today's board and see each other's scores.">
+<meta name="description" content="No ads. Only blocks. Free. Tap to join and you're all friends, with no adding each other one by one.">
 <meta name="theme-color" content="#0D1240">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Daily Blocks">
-<meta property="og:title" content="Can you climb to the top?">
+<meta property="og:title" content="Tap this and we're all friends on Daily Blocks">
 <meta property="og:description" content="Join us on today's board. No ads. Only blocks. Free.">
 <meta property="og:url" content="https://playdailyblocks.com/g/">
 <meta property="og:image" content="https://playdailyblocks.com/assets/group-card.jpg">
@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Daily Blocks: Can you climb to the top? No Ads. Only Blocks. Free.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Can you climb to the top?">
+<meta name="twitter:title" content="Tap this and we're all friends on Daily Blocks">
 <meta name="twitter:description" content="Join us on today's board. No ads. Only blocks. Free.">
 <meta name="twitter:image" content="https://playdailyblocks.com/assets/group-card.jpg">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
@@ -75,7 +75,7 @@ h1{font:400 clamp(28px,8.4vw,38px)/1.03 Lilita,sans-serif;text-shadow:0 3px 0 #0
 <div class="go">
 <a class="btn" id="main" href="/play/?ct=group_invite">JOIN AND PLAY</a>
 <div class="alts"><a class="alt" id="alt" href="#" hidden></a><a class="alt" id="web" href="/play/?ct=group_invite" hidden>or play in your browser</a></div>
-<p class="what" id="what">You'll all be friends on Daily Blocks and see each other's scores.</p>
+<p class="what" id="what">You'll all be friends on Daily Blocks, with no adding each other one by one.</p>
 <p class="tag">No ads. Only blocks. Free.</p>
 </div>
 </main>
@@ -104,7 +104,7 @@ h1{font:400 clamp(28px,8.4vw,38px)/1.03 Lilita,sans-serif;text-shadow:0 3px 0 #0
   var play = '/play/?ct=group_invite' + (code ? '&g=' + code : '');
   var store = ios ? STORE : (android && GOOGLE_PLAY ? GOOGLE_PLAY : '');
   var dead = false;
-  var joinText = "You'll all be friends on Daily Blocks and see each other's scores.";
+  var joinText = "You'll all be friends on Daily Blocks, with no adding each other one by one.";
 
   function seen() { try { return sessionStorage.getItem('db_group_store') === '1'; } catch (e) { return false; } }
   function buttons() {
