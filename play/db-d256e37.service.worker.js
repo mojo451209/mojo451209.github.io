@@ -4,20 +4,20 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1798521811|7139543';
+const CACHE_VERSION = '1798831645|7281125';
 /** @type {string} */
 const CACHE_PREFIX = 'Daily Blocks-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 /** @type {string} */
-const OFFLINE_URL = 'db-2b76708.offline.html';
+const OFFLINE_URL = 'db-d256e37.offline.html';
 /** @type {boolean} */
 const ENSURE_CROSSORIGIN_ISOLATION_HEADERS = false;
 // Files that will be cached on load.
 /** @type {string[]} */
-const CACHED_FILES = ["db-2b76708.html","db-2b76708.js","db-2b76708.offline.html","db-2b76708.icon.png","db-2b76708.apple-touch-icon.png","db-2b76708.audio.worklet.js","db-2b76708.audio.position.worklet.js"];
+const CACHED_FILES = ["db-d256e37.html","db-d256e37.js","db-d256e37.offline.html","db-d256e37.icon.png","db-d256e37.apple-touch-icon.png","db-d256e37.audio.worklet.js","db-d256e37.audio.position.worklet.js"];
 // Files that we might not want the user to preload, and will only be cached on first load.
 /** @type {string[]} */
-const CACHEABLE_FILES = ["db-2b76708.wasm","db-2b76708.pck"];
+const CACHEABLE_FILES = ["db-d256e37.wasm","db-d256e37.pck"];
 const FULL_CACHE = CACHED_FILES.concat(CACHEABLE_FILES);
 
 self.addEventListener('install', (event) => {
