@@ -54,7 +54,7 @@ a{color:inherit}
       web = /_webfirst$/.test(id);
     }
   } catch (e) {}
-  document.documentElement.className += ios && !web ? ' ios' : ' other';
+  document.documentElement.className += (ios && !web ? ' ios' : ' other') + (ios ? ' apple' : '');
 })();
 </script>
 <script src="/assets/sb.js" defer></script>
@@ -111,8 +111,19 @@ a{color:inherit}
 .other .get:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(4,6,30,.55)}
 .other .cta{gap:18px}
 @media (min-width:760px){.other .cta{flex-direction:row;justify-content:center;gap:16px}.other .get{height:60px}}
+/* A free account for the browser game (John, Jan 1, 2027: "a regular button on the website too somewhere"). It
+   opens the game right on the sign-up. Not on iPhones and iPads, in either half of the test above: they get the
+   App Store first, and a browser account doesn't work in the app yet. */
+.hero{position:relative}
+.join{position:absolute;top:16px;right:14px;display:flex;align-items:center;height:44px;padding:0 15px;border-radius:999px;background:#fff;color:#141A4D;font-weight:900;font-size:15px;line-height:1;text-decoration:none;white-space:nowrap;box-shadow:0 4px 0 #B9C0EA}
+.join:hover{filter:brightness(.97)}
+.join:active{transform:translateY(2px);box-shadow:0 2px 0 #B9C0EA}
+.join i{font-style:normal;display:none}
+.apple .join{display:none}
+@media (min-width:760px){.join{top:24px;right:28px;height:48px;padding:0 24px;font-size:18px}.join i{display:inline;white-space:pre}}
 </style>
 <header class="hero" id="download">
+  <a class="join" href="play/?signup=1">Sign up<i> free</i></a>
   <h1><img src="assets/home/wordmark.webp" alt="Daily Blocks" width="640" height="274"></h1>
   <p class="tag">No ads. Only blocks. Free.</p>
   <p class="dare lilita">How far can you get?</p>
@@ -207,7 +218,7 @@ a{color:inherit}
     <p class="sign">John Moore<span>Sublime Games</span></p>
   </article>
 </div>
-  <p class="fine">Free on iPhone. The app adds the live leaderboard, friends, stats and cosmetics you can buy that stay yours, and it keeps the ranked cosmetics you unlock. Everyone gets 2 leaderboard attempts a day; subscribe in the app for unlimited daily attempts.</p>
+  <p class="fine">Free on iPhone and in your browser. In the browser, a free account adds the live leaderboard, friends and stats, and keeps your streak and the ranked cosmetics you unlock. Everyone gets 2 leaderboard attempts a day; subscribe for $0.99 a month, on iPhone or in your browser, for unlimited daily attempts and Endless. There are cosmetics you can buy too. For now, what you buy in one doesn't show in the other.</p>
 </main>
 
 <style>
@@ -241,6 +252,7 @@ footer .badge:hover{filter:brightness(.96)}
     /* The browser version keeps the token too, so web players count under their channel. */
     var plays = document.querySelectorAll('a.play');
     for (var j = 0; j < plays.length; j++) plays[j].setAttribute('href', 'play/?ct=' + ct);
+    document.querySelector('a.join').setAttribute('href', 'play/?signup=1&ct=' + ct);
   } catch (e) {}
 })();
 </script>
